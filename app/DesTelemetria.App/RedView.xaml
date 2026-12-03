@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.RedView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="520" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Spacing="8">
+            <InfoBar x:Name="InfoAdmin" Severity="Warning" IsClosable="True" Title="Sin administrador"
+                     Message="Se ven todas las conexiones, pero no la ruta de las apps del sistema ni de otros usuarios, y no se puede bloquear (el firewall requiere administrador)." />
+            <InfoBar x:Name="InfoRed" IsClosable="True" />
+        </StackPanel>
+
+        <!-- Cabecera -->
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Red" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Name="SubtituloRed" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+            <AutoSuggestBox x:Name="Buscar" Grid.Column="1" Width="240" PlaceholderText="App, ruta, IP…" QueryIcon="Find" VerticalAlignment="Center" TextChanged="Buscar_TextChanged" />
+            <ComboBox x:Name="Filtro" Grid.Column="2" Width="230" SelectedIndex="1" VerticalAlignment="Center" SelectionChanged="Filtro_SelectionChanged">
+                <x:String>Todas las apps con red</x:String>
+                <x:String>Con conexiones a Internet</x:String>
+                <x:String>Nuevas (primera vez en la red)</x:String>
+                <x:String>Bloqueadas</x:String>
+                <x:String>Solo escuchando (servidores)</x:String>
+            </ComboBox>
+            <ToggleButton x:Name="BtnPausa" Grid.Column="3" VerticalAlignment="Center" ToolTipService.ToolTip="Pausar la actualización en vivo">
+                <FontIcon Glyph="&#xE769;" FontSize="14" />
+            </ToggleButton>
+        </Grid>
+
+        <!-- Tarjetas -->
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Tarjeta}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumApps" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="Apps con actividad de red" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumRemotas" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" /><TextBlock Text="Conexiones a Internet ahora" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Tarjeta}" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumNuevas" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" /><TextBlock Text="Apps nuevas en la red" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource Tarjeta}" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumBloqueadas" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorSuccessBrush}" /><TextBlock Text="Bloqueadas por ti" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Lista de apps -->
+        <ListView x:Name="Lista" Grid.Row="3" ItemsSource="{x:Bind Vista}" SelectionMode="Single" SelectionChanged="Lista_SelectionChanged">
+            <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:AppRedItem">
+                    <Grid Padding="4,8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="70" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{x:Bind Nombre}" FontWeight="SemiBold" />
+                                <Border Padding="5,0" CornerRadius="4" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind NuevaVis, Mode=OneWay}">
+                                    <TextBlock Text="Nueva" FontSize="11" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                </Border>
+                                <Border Padding="5,0" CornerRadius="4" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind BloqueadaVis, Mode=OneWay}">
+                                    <TextBlock Text="Bloqueada" FontSize="11" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                </Border>
+                                <Border Padding="5,0" CornerRadius="4" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind TelemetriaVis}">
+                                    <TextBlock Text="Telemetría" FontSize="11" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{x:Bind Subtitulo, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind RemotasTexto, Mode=OneWay}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            <TextBlock Text="Internet" FontSize="11" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind EscuchandoTexto, Mode=OneWay}" HorizontalAlignment="Right" />
+                            <TextBlock Text="Escucha" FontSize="11" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Detalle -->
+        <Border Grid.Row="3" Grid.Column="1" Margin="12,0,0,0" Padding="18" CornerRadius="8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid>
+                <TextBlock x:Name="DetVacio" Text="Selecciona una app para ver a dónde se conecta y bloquearla si quieres."
+                           TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Grid x:Name="DetPanel" Visibility="Collapsed" RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Spacing="2">
+                        <TextBlock x:Name="DetNombre" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="DetEmpresa" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="DetRuta" FontSize="12" TextWrapping="Wrap" IsTextSelectionEnabled="True" FontFamily="Cascadia Mono, Consolas" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="BtnBloquear" Click="Bloquear_Click" Style="{StaticResource AccentButtonStyle}"
+                                AutomationProperties.Name="Bloquear Internet" ToolTipService.ToolTip="Bloquear Internet">
+                            <FontIcon x:Name="IconoBloquear" FontFamily="{StaticResource FaSolid}" Glyph="&#xF05E;" FontSize="14" />
+                        </Button>
+                        <Button Click="Resolver_Click" AutomationProperties.Name="Resolver nombres" ToolTipService.ToolTip="Resolver nombres&#10;Búsqueda DNS inversa de las IP remotas (consulta a tu servidor DNS)">
+                            <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF0AC;" FontSize="14" />
+                        </Button>
+                        <Button Content="Ver proceso" Click="VerProceso_Click" ToolTipService.ToolTip="Abre el detalle del proceso (origen, módulos, uso)" />
+                    </StackPanel>
+                    <TextBlock x:Name="DetMotivo" Grid.Row="2" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <ListView x:Name="ListaConexiones" Grid.Row="3" SelectionMode="None">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="MinHeight" Value="28" />
+                                <Setter Property="Padding" Value="4,2" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:FilaRed">
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="54" /><ColumnDefinition Width="*" /><ColumnDefinition Width="96" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{x:Bind Protocolo}" FontSize="12" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{x:Bind Remoto}" FontSize="12" FontFamily="Cascadia Mono, Consolas" TextTrimming="CharacterEllipsis" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind Host, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Estado}" FontSize="11" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.MetadatosView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria"
+    AllowDrop="True" DragOver="Zona_DragOver" Drop="Zona_Drop">
+
+    <Grid Padding="24,8,16,12" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="440" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Spacing="8">
+            <InfoBar x:Name="InfoMeta" IsClosable="True" />
+            <ProgressBar x:Name="BarraMeta" IsIndeterminate="True" Visibility="Collapsed" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Limpiador de metadatos" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Name="TxtSubMeta" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                           Text="Qué revelan tus fotos y documentos antes de compartirlos (ubicación GPS, cámara, autor, empresa) y crea copias limpias. El original nunca se modifica." />
+            </StackPanel>
+            <Button Grid.Column="1" Click="FotosRecientes_Click" VerticalAlignment="Center" ToolTipService.ToolTip="Revisa tus 150 fotos más recientes (Imágenes, Descargas, Escritorio, OneDrive)">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF302;" FontSize="14" /><TextBlock Text="Fotos recientes" /></StackPanel>
+            </Button>
+            <Button Grid.Column="2" Click="ElegirArchivos_Click" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xE494;" FontSize="14" /><TextBlock Text="Elegir archivos" /></StackPanel>
+            </Button>
+            <Button x:Name="BtnLimpiarTodos" Grid.Column="3" Click="LimpiarTodos_Click" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center" IsEnabled="False">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF12D;" FontSize="14" /><TextBlock x:Name="TxtLimpiarTodos" Text="Limpiar todos" /></StackPanel>
+            </Button>
+        </Grid>
+
+        <Border Grid.Row="2" Grid.ColumnSpan="2" Padding="14" CornerRadius="8" BorderThickness="2"
+                BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}" Background="{ThemeResource ControlFillColorDefaultBrush}">
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                <FontIcon Glyph="&#xE896;" FontSize="20" />
+                <TextBlock x:Name="TxtZonaMeta" VerticalAlignment="Center"
+                           Text="Arrastra aquí fotos (JPG, PNG, HEIC) o documentos (Word, Excel, PowerPoint, PDF)" />
+            </StackPanel>
+        </Border>
+
+        <ListView x:Name="ListaMeta" Grid.Row="3" ItemsSource="{x:Bind Elementos}" SelectionMode="Single" SelectionChanged="ListaMeta_SelectionChanged">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:MetaItem">
+                    <Grid Padding="2,8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <FontIcon Glyph="{x:Bind GlifoMeta}" FontSize="20" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{x:Bind NombreMeta}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="380" />
+                                <Border Padding="5,0" CornerRadius="4" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}" Visibility="{x:Bind GpsVis}">
+                                    <TextBlock Text="UBICACIÓN GPS" FontSize="10" FontWeight="Bold" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                                </Border>
+                                <Border Padding="5,0" CornerRadius="4" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind PersonalVis}">
+                                    <TextBlock Text="Datos personales" FontSize="10" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{x:Bind ResumenMeta, Mode=OneWay}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{x:Bind EstadoMeta, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Border Grid.Row="3" Grid.Column="1" Margin="12,0,0,0" Padding="18" CornerRadius="8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid>
+                <TextBlock x:Name="DetVacioMeta" Text="Añade archivos y selecciona uno para ver todo lo que revela."
+                           TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <ScrollViewer x:Name="DetPanelMeta" Visibility="Collapsed">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Name="DetNombreMeta" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <InfoBar x:Name="DetGpsMeta" IsClosable="False" Severity="Error" Title="Revela dónde se tomó" />
+                        <Grid x:Name="DetDatosMeta" ColumnSpacing="12" RowSpacing="6">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="BtnLimpiarUno" Click="LimpiarUno_Click" Style="{StaticResource AccentButtonStyle}"
+                                    AutomationProperties.Name="Crear copia limpia" ToolTipService.ToolTip="Crear copia limpia (sin metadatos; el original no se toca)">
+                                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF12D;" FontSize="14" />
+                            </Button>
+                            <Button Content="Abrir ubicación" Click="AbrirMeta_Click" />
+                        </StackPanel>
+                        <TextBlock x:Name="DetNotaMeta" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

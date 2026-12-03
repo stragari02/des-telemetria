@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>DesTelemetria</RootNamespace>
+    <AssemblyName>DesTelemetria</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <Platform>x64</Platform>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- Autocontenido: no depende de la versión del Windows App Runtime instalada -->
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.2" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- El catálogo es el mismo que usan los scripts PowerShell -->
+    <Content Include="..\..\catalogo.json" Link="catalogo.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\firmas.json" Link="firmas.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Font Awesome Free 7.3.1 (iconos CC BY 4.0, fuentes SIL OFL 1.1: ver Assets/FontAwesome/LICENSE.txt) -->
+    <Content Include="Assets\FontAwesome\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

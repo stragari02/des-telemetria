@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="DesTelemetria.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria"
+    Title="des-telemetria">
+
+    <Grid x:Name="Raiz">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Barra de título -->
+        <Grid x:Name="BarraTitulo" Padding="16,0,140,0" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <FontIcon Glyph="&#xE83D;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="des-telemetria" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" x:Name="TextoModo" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Barra de navegación: volver + ruta + acciones -->
+        <Grid Grid.Row="1" Padding="12,0,16,6" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="BtnVolver" Click="Volver_Click" IsEnabled="False" VerticalAlignment="Center"
+                    ToolTipService.ToolTip="Volver a Herramientas (Alt+←)">
+                <Button.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="Left" Modifiers="Menu" />
+                </Button.KeyboardAccelerators>
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF060;" FontSize="14" />
+            </Button>
+            <BreadcrumbBar x:Name="Ruta" Grid.Column="1" VerticalAlignment="Center" ItemClicked="Ruta_ItemClicked" />
+            <Button x:Name="BtnVentanaNueva" Grid.Column="2" Click="VentanaNueva_Click" Visibility="Collapsed" VerticalAlignment="Center"
+                    ToolTipService.ToolTip="Abrir esta herramienta también en una ventana nueva (para tener varias lado a lado)">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF2D2;" FontSize="14" />
+                    <TextBlock Text="Ventana nueva" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="BtnTemas" Grid.Column="3" VerticalAlignment="Center" Click="Temas_Click"
+                    AutomationProperties.Name="Temas" ToolTipService.ToolTip="Temas&#10;Cambia los colores de la app">
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF53F;" FontSize="14" />
+            </Button>
+            <Button x:Name="BtnRelanzarAdmin" Grid.Column="4" VerticalAlignment="Center" Click="Elevar_Click"
+                    Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="Relanzar como administrador"
+                    ToolTipService.ToolTip="Relanzar como administrador&#10;Cierra y vuelve a abrir la app con permisos de administrador (Windows pedirá confirmación). Conserva la herramienta abierta.">
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF505;" FontSize="15" />
+            </Button>
+            <Border x:Name="IndicadorAdmin" Grid.Column="4" VerticalAlignment="Center" Visibility="Collapsed"
+                    Padding="10,4" CornerRadius="12" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}"
+                    ToolTipService.ToolTip="La app se ejecuta con permisos de administrador: todas las herramientas tienen acceso completo.">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <FontIcon Glyph="&#xE83D;" FontSize="12" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                    <TextBlock Text="Administrador" FontWeight="SemiBold" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Menú lateral: categorías (al pulsarlas se despliegan sus herramientas) + contenido -->
+        <NavigationView x:Name="Menu" Grid.Row="2" PaneDisplayMode="Left" OpenPaneLength="248" CompactModeThresholdWidth="900"
+                        IsBackButtonVisible="Collapsed" IsSettingsVisible="False" IsTitleBarAutoPaddingEnabled="False"
+                        SelectionChanged="Menu_SelectionChanged" PaneTitle="Categorías">
+            <Grid>
+                <local:InicioView x:Name="Inicio" />
+                <ContentControl x:Name="Host" Visibility="Collapsed"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsTabStop="False" />
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.SaludView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Padding="24,8,16,12" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="8">
+            <InfoBar x:Name="InfoReinicio" Severity="Warning" IsClosable="True" Title="Reinicio pendiente" />
+            <InfoBar x:Name="InfoSalud" IsClosable="True" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Salud del sistema" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                           Text="Estado de los discos (y su desgaste), espacio libre, actualizaciones pendientes de Windows y de tus programas, y los errores graves del sistema de la última semana." />
+            </StackPanel>
+            <Button x:Name="BtnActualizar" Grid.Column="1" Click="Actualizar_Click" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center"
+                    AutomationProperties.Name="Volver a comprobar" ToolTipService.ToolTip="Volver a comprobar">
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" />
+            </Button>
+        </Grid>
+
+        <SelectorBar x:Name="Secciones" Grid.Row="2" SelectionChanged="Secciones_SelectionChanged">
+            <SelectorBarItem x:Name="SecDiscos" Tag="discos" Text="Discos" IsSelected="True" />
+            <SelectorBarItem x:Name="SecAct" Tag="act" Text="Actualizaciones" />
+            <SelectorBarItem x:Name="SecEv" Tag="ev" Text="Errores del sistema" />
+        </SelectorBar>
+
+        <ScrollViewer Grid.Row="3">
+            <StackPanel x:Name="PanelLista" Spacing="6" Padding="0,0,12,0" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="4" Spacing="4">
+            <TextBlock x:Name="TxtProgreso" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+            <ProgressBar x:Name="Barra" IsIndeterminate="True" Visibility="Collapsed" />
+        </StackPanel>
+    </Grid>
+</UserControl>

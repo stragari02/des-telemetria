@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.EventosView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="8">
+            <InfoBar x:Name="InfoEvAcceso" Severity="Warning" IsClosable="True" />
+            <InfoBar x:Name="InfoEvDesact" Severity="Informational" IsClosable="True" />
+            <ProgressBar x:Name="BarraEv" IsIndeterminate="True" Visibility="Collapsed" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Eventos de seguridad" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Name="TxtSubEv" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="Línea de tiempo de lo que cambió en el sistema: registros borrados, cuentas, servicios, tareas, Defender y accesos remotos." />
+            </StackPanel>
+            <AutoSuggestBox x:Name="BuscarEv" Grid.Column="1" Width="220" PlaceholderText="Buscar…" QueryIcon="Find" VerticalAlignment="Center" TextChanged="BuscarEv_TextChanged" />
+            <ComboBox x:Name="CmbDiasEv" Grid.Column="2" Width="150" SelectedIndex="1" VerticalAlignment="Center" SelectionChanged="CmbDiasEv_SelectionChanged">
+                <x:String>Últimas 24 horas</x:String>
+                <x:String>Últimos 7 días</x:String>
+                <x:String>Últimos 30 días</x:String>
+            </ComboBox>
+            <ComboBox x:Name="CmbSevEv" Grid.Column="3" Width="170" SelectedIndex="0" VerticalAlignment="Center" SelectionChanged="CmbSevEv_SelectionChanged">
+                <x:String>Todas las severidades</x:String>
+                <x:String>Críticos y altos</x:String>
+                <x:String>Solo críticos</x:String>
+            </ComboBox>
+            <Button Grid.Column="4" VerticalAlignment="Center" Click="RecargarEv_Click" ToolTipService.ToolTip="Volver a leer">
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" />
+            </Button>
+            <!-- Activo solo cuando el registro de tareas programadas está desactivado -->
+            <Button x:Name="BtnRegistroTareas" Grid.Column="5" VerticalAlignment="Center" Click="RegistroTareas_Click"
+                    Style="{StaticResource AccentButtonStyle}" IsEnabled="False" AutomationProperties.Name="Registrar tareas programadas">
+                <FontIcon x:Name="IconoRegistroTareas" FontFamily="{StaticResource FaSolid}" Glyph="&#xF274;" FontSize="14" />
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Tarjeta}" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumCritEv" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" /><TextBlock Text="Críticos" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumAltoEv" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" /><TextBlock Text="Altos" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Tarjeta}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumMedioEv" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="Medios (cambios a revisar)" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource Tarjeta}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumFallidosEv" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="Inicios de sesión fallidos" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+        </Grid>
+
+        <ListView x:Name="ListaEv" Grid.Row="3" ItemsSource="{x:Bind Eventos}" SelectionMode="None">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:EventoItem">
+                    <Grid Padding="2,8" ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Top">
+                            <TextBlock Text="{x:Bind FechaTexto}" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Text="{x:Bind HaceTexto}" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <Border Grid.Column="1" Padding="6,2" CornerRadius="10" VerticalAlignment="Top" Background="{x:Bind FondoSev}">
+                            <TextBlock Text="{x:Bind SevTexto}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{x:Bind ColorSev}" />
+                        </Border>
+                        <StackPanel Grid.Column="2" Spacing="2">
+                            <TextBlock Text="{x:Bind TituloEv}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Bind DetalleEv}" TextWrapping="Wrap" FontSize="12" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind OrigenEv}" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</UserControl>

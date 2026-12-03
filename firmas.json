@@ -1,0 +1,74 @@
+{
+  "_doc": "Firmas heurísticas del escáner. Se pueden editar sin recompilar. Coincidencias sin distinguir mayúsculas.",
+
+  "PalabrasFuertes": [
+    "telemetr", "diagtrack", "analytics", "ceip", "sqm", "usagestat", "usage_stat", "usagereport",
+    "usagedata", "datacollect", "data_collect", "crashreport", "crash_report", "crashpad", "crashhandler",
+    "crash_handler", "bugsplat", "sentry", "breakpad", "errorreport", "error_report", "errorreporter",
+    "tracking", "tracker", "metrics", "beacon", "heartbeat", "statistics", "systemanalysis", "systemdiagnosis"
+  ],
+
+  "PalabrasDebiles": [
+    "feedback", "diagnos", "insight", "reporter", "reporting", "survey", "experience", "optimization", "watson"
+  ],
+
+  "Ejecutables": [
+    "*crashpad_handler*.exe", "*CrashReport*.exe", "*CrashHandler*.exe", "*crash_handler*.exe",
+    "*CrashSender*.exe", "*crash_reporter*.exe", "*ErrorReport*.exe", "*errorreporter*.exe",
+    "BugSplat*.exe", "BsSndRpt*.exe", "*sentry*.exe", "*Telemetry*.exe", "*UsageStats*.exe",
+    "*UsageReport*.exe", "*CEIP*.exe", "*Analytics*.exe", "BlizzardError.exe", "*CrashUploader*.exe",
+    "*crashreporter*.exe", "*DumpUploader*.exe", "*Watchdog*Report*.exe"
+  ],
+
+  "CarpetasExcluidas": [
+    "\\WindowsApps\\", "\\Windows Defender", "\\Microsoft\\Edge\\Application\\SetupMetrics",
+    "\\Packages\\", "\\Temp\\", "\\node_modules\\", "\\.nuget\\", "\\Installer\\"
+  ],
+
+  "InicioExcluido": [ "SecurityHealth", "WindowsDefender", "OneDriveSetup" ],
+
+  "DominiosTelemetria": [
+    "telemetry", "telemetr", "vortex", "watson.", "settings-win", "diagnostic", "events.data.microsoft", "self.events.data",
+    "v10.events", "browser.events", "mobile.events", "functional.events", "umwatson", "oca.microsoft", "sqm.",
+    "analytics", "metrics", "tracking", "tracker", "statistics", "beacon", "collector", "crashlytics", "crashreport", "crash-report",
+    "sentry.io", "bugsnag", "appcenter.ms", "app-measurement", "google-analytics", "googletagmanager", "doubleclick",
+    "adservice", "pagead", ".ads.", "ads.google", "adsystem", "scorecardresearch", "mixpanel", "amplitude", "segment.io", "segment.com", "hotjar",
+    "newrelic", "nr-data", "datadoghq", "braze", "appsflyer", "adjust.com", "branch.io", "facebook.net/tr", "graph.facebook",
+    "clarity.ms", "events.gfe.nvidia", "gfe.nvidia.com/telemetry", "telemetry.nvidia", "asus-telemetry", "rog-live",
+    "data.microsoft.com", "dc.services.visualstudio", "mobile.pipe.aria", "pipe.aria.microsoft", "browser.pipe.aria",
+    "incoming.telemetry.mozilla", "p3a.brave", "usage-ping.brave", "variations.brave", "update.googleapis.com/service/update2"
+  ],
+
+  "AppsConocidas": [
+    { "Patron": "Discord", "Nota": "Configuración > Privacidad y datos: desactiva 'Usar datos para mejorar Discord' y 'Usar datos para personalizar mi experiencia'." },
+    { "Patron": "Zoom", "Nota": "Configuración > General: desactiva el envío de datos de uso; en zoom.us > Perfil > Privacidad revisa 'Datos para mejorar el producto'." },
+    { "Patron": "Slack", "Nota": "Preferencias > Privacidad y visibilidad: desactiva el envío de datos de uso." },
+    { "Patron": "Spotify", "Nota": "spotify.com > Privacidad: desactiva 'Publicidad personalizada' y 'Compartir datos de registro'." },
+    { "Patron": "Steam", "Nota": "Configuración > Interfaz: desactiva 'Arrancar Steam al iniciar el equipo' si no lo necesitas." },
+    { "Patron": "Epic Games", "Nota": "Configuración: desactiva 'Ejecutar al inicio'. Los juegos UE incluyen CrashReportClient (aparece en Reportadores de errores)." },
+    { "Patron": "Battle.net", "Nota": "Ajustes > General: desactiva 'Iniciar Battle.net al iniciar el equipo' y en Privacidad el envío de datos." },
+    { "Patron": "NVIDIA", "Nota": "NVIDIA App > Configuración > Privacidad: desactiva compartir datos de uso y de fallos." },
+    { "Patron": "ASUS|Armoury|ROG|MyASUS", "Nota": "Armoury Crate / MyASUS > Ajustes > Privacidad: desactiva la recolección de datos y el programa de mejora." },
+    { "Patron": "Adobe", "Nota": "Preferencias > Información de uso: desmarca; en account.adobe.com > Privacidad desactiva 'Análisis de contenido'." },
+    { "Patron": "Docker", "Nota": "Settings > General: desactiva 'Send usage statistics'." },
+    { "Patron": "JetBrains|IntelliJ|PyCharm|WebStorm|Rider", "Nota": "Settings > Appearance & Behavior > System Settings > Data Sharing: desactiva." },
+    { "Patron": "Visual Studio Code|VSCodium|Cursor|Windsurf|Antigravity", "Nota": "Settings: 'telemetry.telemetryLevel': 'off' y desactiva experimentos." },
+    { "Patron": "Postman", "Nota": "Settings > Data: desactiva el envío de datos de uso." },
+    { "Patron": "MongoDB Compass", "Nota": "Settings > Privacy: desactiva 'Usage Statistics' y 'Crash Reports'." },
+    { "Patron": "Unity", "Nota": "Unity Hub > Preferences > Privacy: desactiva analíticas; los juegos Unity incluyen UnityCrashHandler." },
+    { "Patron": "OBS", "Nota": "OBS no envía telemetría de uso; solo revisa las comprobaciones de actualización." },
+    { "Patron": "Telegram|WhatsApp|Signal", "Nota": "Revisa permisos de contactos y de micrófono/cámara en Configuración de Windows > Privacidad." },
+    { "Patron": "CapCut|TikTok", "Nota": "Apps de ByteDance con recolección extensa. Valora desinstalarla o usar la versión web." },
+    { "Patron": "Malwarebytes", "Nota": "Settings > General: desactiva 'Usage and threat statistics'." },
+    { "Patron": "Opera", "Nota": "opera://settings/privacy: desactiva informes de uso y de fallos; quita 'Browser Assistant' del inicio." },
+    { "Patron": "Teams|Skype", "Nota": "Configuración > Privacidad: desactiva los datos de diagnóstico opcionales y quita la app del inicio si no la necesitas." },
+    { "Patron": "Dropbox|Google Drive|Box Drive|MEGA", "Nota": "Revisa en las preferencias de la app el envío de estadísticas de uso y los informes de fallos." },
+    { "Patron": "Notion|Figma|Evernote|Obsidian", "Nota": "Ajustes > Privacidad: desactiva la analítica de uso si la app lo permite." },
+    { "Patron": "EA app|Origin|Ubisoft Connect|GOG Galaxy|Riot|Rockstar Games Launcher", "Nota": "Ajustes: desactiva el arranque con Windows y, en privacidad, el envío de datos de uso." },
+    { "Patron": "Razer|Synapse|Logitech|G HUB|Corsair|iCUE|SteelSeries", "Nota": "Software de periféricos: desactiva el envío de datos de uso y quítalo del inicio si guardas los perfiles en el dispositivo." },
+    { "Patron": "Dell|SupportAssist|Lenovo|Vantage|HP Support|MSI Center|Acer", "Nota": "Utilidad del fabricante: desactiva en sus ajustes el envío de datos de uso y desinstala los módulos que no uses." },
+    { "Patron": "AMD Software|Radeon|Intel Driver|Intel Graphics", "Nota": "Software de gráficos: desactiva el programa de mejora de la experiencia y los informes de fallos." },
+    { "Patron": "Avast|AVG|Avira|McAfee|Norton|Kaspersky|Bitdefender|ESET", "Nota": "Antivirus de terceros: revisa en su configuración el envío de estadísticas y las ofertas de productos adicionales." },
+    { "Patron": "Chrome|Brave|Edge|Firefox|Vivaldi", "Nota": "Revisa en ajustes de privacidad del navegador: métricas de uso, informes de fallos y sugerencias de búsqueda." }
+  ]
+}

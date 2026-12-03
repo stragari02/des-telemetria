@@ -1,0 +1,31 @@
+# ── Datos que la app genera en TU equipo (nunca se suben) ─────────────────────
+# respaldos: estado previo de cada cambio, para deshacer
+respaldos/
+# escaneo: resultados de análisis, cachés, tema elegido, registros
+escaneo/
+# cuarentena: archivos apartados por el analizador
+cuarentena/
+# reportes y dictamen: informes de auditoría de este equipo
+reportes/
+DICTAMEN.md
+*.log
+
+# ── Capturas de pantalla e imágenes (pueden mostrar datos del equipo) ──────────
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+
+# ── Pruebas locales ────────────────────────────────────────────────────────────
+pruebas/
+
+# ── Compilación y herramientas ─────────────────────────────────────────────────
+bin/
+obj/
+.vs/
+*.user
+.respaldo-codigo-*.zip
+
+# Notas locales (no se suben)
+*.local.md
