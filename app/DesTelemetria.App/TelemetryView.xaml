@@ -1,0 +1,248 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.TelemetryView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid x:Name="Root">
+        <NavigationView x:Name="Nav"
+                        PaneDisplayMode="Left" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+                        OpenPaneLength="290" IsPaneToggleButtonVisible="True"
+                        SelectionChanged="Nav_SelectionChanged">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="420" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Notices -->
+                <StackPanel Grid.ColumnSpan="2" Padding="24,12,24,0" Spacing="8">
+                    <ProgressBar x:Name="Progress" IsIndeterminate="True" Visibility="Collapsed" />
+                    <InfoBar x:Name="InfoAdmin" Severity="Warning" IsClosable="True"
+                             Title="{local:Tr Text='No administrator privileges'}"
+                             Message="{local:Tr Text='You can see the whole analysis, but you can only change the controls of your user. System controls appear locked.'}">
+                        <InfoBar.ActionButton>
+                            <Button Click="Elevate_Click" AutomationProperties.Name="{local:Tr Text='Restart as administrator'}" ToolTipService.ToolTip="{local:Tr Text='Restart as administrator'}">
+                                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF505;" FontSize="14" />
+                            </Button>
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                    <InfoBar x:Name="InfoScan" Severity="Informational" IsClosable="True"
+                             Title="{local:Tr Text='Scan the installed apps'}"
+                             Message="{local:Tr Text='The catalog covers Windows and known apps. The scanner also looks for services, tasks, startup programs and error reporters of any app, including the ones you install in the future.'}">
+                        <InfoBar.ActionButton>
+                            <Button Content="{local:Tr Text='Scan now'}" Click="Scan_Click" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                    <InfoBar x:Name="InfoResult" IsClosable="True" />
+                </StackPanel>
+
+                <!-- Header and filters -->
+                <Grid Grid.Row="1" Padding="24,12,12,8" ColumnSpacing="8" RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="0" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.ColumnSpan="7">
+                        <TextBlock x:Name="ViewTitle" Style="{StaticResource TitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="ViewSubtitle" Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <AutoSuggestBox x:Name="Search" Grid.Row="1" Grid.Column="0" MinWidth="200" PlaceholderText="{local:Tr Text='Search…'}"
+                                    QueryIcon="Find" TextChanged="Search_TextChanged" VerticalAlignment="Center" />
+                    <ComboBox x:Name="StatusFilter" Grid.Row="1" Grid.Column="2" Width="150" VerticalAlignment="Center"
+                              SelectionChanged="Filter_SelectionChanged" />
+                    <ComboBox x:Name="LevelFilter" Grid.Row="1" Grid.Column="3" Width="150" VerticalAlignment="Center"
+                              SelectionChanged="Filter_SelectionChanged" />
+                    <Button Grid.Row="1" Grid.Column="4" Click="Analyze_Click" VerticalAlignment="Center"
+                            AutomationProperties.Name="{local:Tr Text='Analyze again'}" ToolTipService.ToolTip="{local:Tr Text='Analyze again'}">
+                        <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" />
+                    </Button>
+                    <Button Grid.Row="1" Grid.Column="5" Click="Export_Click" VerticalAlignment="Center" ToolTipService.ToolTip="{local:Tr Text='Export a report to the reports folder'}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF56E;" FontSize="14" />
+                            <TextBlock Text="{local:Tr Text='Report'}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnScan" Grid.Row="1" Grid.Column="6" Click="Scan_Click" VerticalAlignment="Center"
+                            Style="{StaticResource AccentButtonStyle}"
+                            ToolTipService.ToolTip="{local:Tr Text='Looks for telemetry of installed apps (including new ones) and marks what appeared since the last scan'}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF7C0;" FontSize="14" />
+                            <TextBlock Text="{local:Tr Text='Scan'}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- Summary cards -->
+                <Grid Grid.Row="2" Padding="24,0,12,12" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
+                        <StackPanel>
+                            <TextBlock x:Name="NumExposed" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                            <TextBlock Text="{local:Tr Text='Exposed controls'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}">
+                        <StackPanel>
+                            <TextBlock x:Name="NumOk" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                            <TextBlock Text="{local:Tr Text='Protected controls'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                        <StackPanel>
+                            <TextBlock x:Name="NumReview" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                            <TextBlock Text="{local:Tr Text='Review by hand'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <StackPanel>
+                            <TextBlock x:Name="NumNa" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <TextBlock Text="{local:Tr Text='Not applicable'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- List -->
+                <ListView x:Name="List" Grid.Row="3" Padding="12,0,0,12" SelectionMode="Single"
+                          ItemsSource="{x:Bind Items}" SelectionChanged="List_SelectionChanged">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Margin" Value="0,2" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:ControlItem">
+                            <Grid Padding="4,10" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="4" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="150" />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle RadiusX="2" RadiusY="2" Fill="{x:Bind SeverityColor, Mode=OneWay}"
+                                           ToolTipService.ToolTip="{x:Bind SeverityText}" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Padding="6,0" CornerRadius="4" BorderThickness="1" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}">
+                                            <TextBlock Text="{x:Bind LevelText}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                        </Border>
+                                        <Border Padding="6,0" CornerRadius="4" Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                                Visibility="{x:Bind NewVisibility}" ToolTipService.ToolTip="{local:Tr Text='Appeared since the last scan'}">
+                                            <TextBlock Text="{local:Tr Text='New'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                                        </Border>
+                                        <FontIcon Glyph="&#xE773;" FontSize="12" Visibility="{x:Bind ScanVisibility}"
+                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}" ToolTipService.ToolTip="{local:Tr Text='Detected by the scanner'}" />
+                                        <FontIcon Glyph="&#xE83D;" FontSize="12" Visibility="{x:Bind AdminVisibility}"
+                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}" ToolTipService.ToolTip="{local:Tr Text='Requires administrator'}" />
+                                        <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Ellipse Grid.Column="2" Width="8" Height="8" Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                                         Visibility="{x:Bind PendingVisibility, Mode=OneWay}" ToolTipService.ToolTip="{local:Tr Text='Pending change'}" />
+                                <Border Grid.Column="3" Padding="10,3" CornerRadius="3" MinWidth="86" VerticalAlignment="Center"
+                                        Background="{x:Bind StatusBackground, Mode=OneWay}">
+                                    <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" HorizontalAlignment="Center"
+                                               Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold"
+                                               Foreground="{x:Bind StatusColor, Mode=OneWay}" />
+                                </Border>
+                                <Grid Grid.Column="4" VerticalAlignment="Center">
+                                    <ToggleSwitch OnContent="{local:Tr Text='Blocked'}" OffContent="{local:Tr Text='Not blocked'}" MinWidth="0"
+                                                  IsOn="{x:Bind Desired, Mode=TwoWay}"
+                                                  IsEnabled="{x:Bind CanToggle, Mode=OneWay}"
+                                                  Visibility="{x:Bind ToggleVisibility, Mode=OneWay}"
+                                                  ToolTipService.ToolTip="{x:Bind BlockReason, Mode=OneWay}" />
+                                    <TextBlock Text="{local:Tr Text='Manual'}" Visibility="{x:Bind ManualVisibility}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <!-- Detail panel -->
+                <Border Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Margin="0,12,16,12" Padding="20"
+                        CornerRadius="3" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{StaticResource HudStrokeBrush}" BorderThickness="1">
+                    <Grid>
+                        <TextBlock x:Name="DetEmpty" Text="{local:Tr Text='Select a control to see what it collects and how it is fixed.'}"
+                                   TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" />
+                        <ScrollViewer x:Name="DetPanel" Visibility="Collapsed">
+                            <StackPanel Spacing="14">
+                                <TextBlock x:Name="DetTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="DetMeta" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{local:Tr Text='What it collects / why it matters'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <TextBlock x:Name="DetWhy" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                </StackPanel>
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{local:Tr Text='Current value'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock x:Name="DetCurrent" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="{local:Tr Text='Expected value'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock x:Name="DetExpected" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{local:Tr Text='What is done'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <Border Padding="10" CornerRadius="4" Background="{ThemeResource ControlFillColorDefaultBrush}">
+                                        <TextBlock x:Name="DetAction" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas" FontSize="12" IsTextSelectionEnabled="True" />
+                                    </Border>
+                                </StackPanel>
+                                <InfoBar x:Name="DetNote" IsClosable="False" IsOpen="False" />
+                                <TextBlock x:Name="DetReason" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Bottom bar of changes -->
+                <Grid Grid.Row="4" Grid.ColumnSpan="2" Padding="24,12" ColumnSpacing="8"
+                      Background="{ThemeResource LayerFillColorDefaultBrush}"
+                      BorderBrush="{StaticResource HudStrokeBrush}" BorderThickness="0,1,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="PendingText" VerticalAlignment="Center" />
+                    <Button x:Name="BtnMarkRecommended" Grid.Column="1" Click="MarkRecommended_Click" AutomationProperties.Name="{local:Tr Text='Mark recommended'}">
+                        <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xE2CA;" FontSize="14" />
+                    </Button>
+                    <Button x:Name="BtnDiscard" Grid.Column="2" Content="{local:Tr Text='Discard'}" Click="Discard_Click" IsEnabled="False" />
+                    <Button x:Name="BtnApply" Grid.Column="3" Content="{local:Tr Text='Apply changes'}" Click="Apply_Click"
+                            Style="{StaticResource AccentButtonStyle}" IsEnabled="False" />
+                </Grid>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</UserControl>

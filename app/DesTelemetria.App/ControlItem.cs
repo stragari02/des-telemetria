@@ -6,102 +6,112 @@ using Microsoft.UI.Xaml.Media;
 
 namespace DesTelemetria;
 
-/// <summary>Fila de la lista: un control del catálogo con su estado actual y el estado deseado por el usuario.</summary>
+/// <summary>List row: a catalog control with its current state and the state the user wants.</summary>
 public sealed class ControlItem : INotifyPropertyChanged
 {
     public ControlItem(Control c) { C = c; }
 
     public Control C { get; }
     public string Id => C.Id;
-    public string Titulo => C.Titulo;
-    public string Subtitulo => $"{C.Id}  ·  {C.Categoria.Replace("Escaneo - ", "").Replace("Windows - ", "Windows · ")}";
-    public string Nivel => C.Nivel;
-    public string Severidad => C.Severidad;
+    public string Title => C.Title;
+    public string Subtitle => $"{C.Id}  ·  {CategoryText(C.Category)}";
+    public string Level => C.Level;
+    public string LevelText => T(C.Level);
+    public string Severity => C.Severity;
+    public string SeverityText => T(C.Severity);
 
-    private Estado _estado = Estado.NA;
-    public Estado Estado => _estado;
-    public string Actual { get; private set; } = "";
-    public string Esperado { get; private set; } = "";
-    public bool TieneRespaldo { get; private set; }
-
-    public void Actualizar(ResultadoEstado r, bool tieneRespaldo)
+    /// <summary>Category as shown in lists: «Scan - Services» → «Services», «Windows - Ads» → «Windows · Ads».</summary>
+    public static string CategoryText(string category)
     {
-        _estado = r.Estado; Actual = r.Actual; Esperado = r.Esperado; TieneRespaldo = tieneRespaldo;
-        _deseado = r.Estado == Estado.OK;
-        Notificar(null); // refresca todas las propiedades
+        var c = T(category);
+        foreach (var prefix in new[] { T("Scan - "), "Scan - " }) if (c.StartsWith(prefix)) return c[prefix.Length..];
+        return c.Replace("Windows - ", "Windows · ");
     }
 
-    private bool _deseado;
-    /// <summary>true = telemetría bloqueada (control aplicado).</summary>
-    public bool Deseado
+    private Status _status = Status.NA;
+    public Status Status => _status;
+    public string Current { get; private set; } = "";
+    public string Expected { get; private set; } = "";
+    public bool HasBackup { get; private set; }
+
+    public void Update(StatusResult r, bool hasBackup)
     {
-        get => _deseado;
+        _status = r.Status; Current = r.Current; Expected = r.Expected; HasBackup = hasBackup;
+        _desired = r.Status == Status.OK;
+        Notify(null); // refreshes every property
+    }
+
+    private bool _desired;
+    /// <summary>true = telemetry blocked (control applied).</summary>
+    public bool Desired
+    {
+        get => _desired;
         set
         {
-            if (_deseado == value) return;
-            _deseado = value;
-            Notificar(); Notificar(nameof(Pendiente)); Notificar(nameof(PendienteVisibility));
+            if (_desired == value) return;
+            _desired = value;
+            Notify(); Notify(nameof(Pending)); Notify(nameof(PendingVisibility));
         }
     }
 
-    public bool Protegido => _estado == Estado.OK;
-    public bool Pendiente => PuedeAlternar && _deseado != Protegido;
+    public bool Protected => _status == Status.OK;
+    public bool Pending => CanToggle && _desired != Protected;
 
-    public bool PuedeAlternar =>
-        !C.EsManual
-        && _estado is Estado.OK or Estado.EXPUESTO
-        && (!C.RequiereAdmin || App.EsAdmin)
-        && (_estado == Estado.EXPUESTO || TieneRespaldo);
+    public bool CanToggle =>
+        !C.IsManual
+        && _status is Status.OK or Status.EXPOSED
+        && (!C.RequiresAdmin || App.IsAdmin)
+        && (_status == Status.EXPOSED || HasBackup);
 
-    public string MotivoBloqueo =>
-        C.EsManual ? "Se configura a mano dentro de la app (ver detalle)."
-        : _estado == Estado.NA ? "No aplica en este equipo."
-        : C.RequiereAdmin && !App.EsAdmin ? "Requiere ejecutar la app como administrador."
-        : _estado == Estado.OK && !TieneRespaldo ? "Ya estaba protegido antes; no hay respaldo para restaurar."
-        : _estado == Estado.OK ? "Desactiva para restaurar el valor original." : "Activa para bloquear.";
+    public string BlockReason =>
+        C.IsManual ? T("It is configured by hand inside the app (see detail).")
+        : _status == Status.NA ? T("Does not apply on this computer.")
+        : C.RequiresAdmin && !App.IsAdmin ? T("Requires running the app as administrator.")
+        : _status == Status.OK && !HasBackup ? T("It was already protected before; there is no backup to restore.")
+        : _status == Status.OK ? T("Turn off to restore the original value.") : T("Turn on to block.");
 
-    public string EstadoTexto => _estado switch
+    public string StatusText => _status switch
     {
-        Estado.OK => "Protegido",
-        Estado.EXPUESTO => "Expuesto",
-        Estado.REVISAR => "Revisar",
-        Estado.NA => "N/A",
-        _ => "Error"
+        Status.OK => T("Protected"),
+        Status.EXPOSED => T("Exposed"),
+        Status.REVIEW => T("Review"),
+        Status.NA => T("N/A"),
+        _ => T("Error")
     };
 
-    public Visibility ToggleVisibility => !C.EsManual && _estado != Estado.NA ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility ManualVisibility => C.EsManual ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility PendienteVisibility => Pendiente ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility AdminVisibility => C.RequiereAdmin ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility NuevoVisibility => C.Nuevo == true ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility EscaneoVisibility => C.Origen == "Escaneo" ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility ToggleVisibility => !C.IsManual && _status != Status.NA ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility ManualVisibility => C.IsManual ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility PendingVisibility => Pending ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility AdminVisibility => C.RequiresAdmin ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility NewVisibility => C.New == true ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility ScanVisibility => C.Source == "Scan" ? Visibility.Visible : Visibility.Collapsed;
 
-    public Brush EstadoFondo => Recurso(_estado switch
+    public Brush StatusBackground => Resource(_status switch
     {
-        Estado.OK => "SystemFillColorSuccessBackgroundBrush",
-        Estado.EXPUESTO or Estado.ERROR => "SystemFillColorCriticalBackgroundBrush",
-        Estado.REVISAR => "SystemFillColorCautionBackgroundBrush",
+        Status.OK => "SystemFillColorSuccessBackgroundBrush",
+        Status.EXPOSED or Status.ERROR => "SystemFillColorCriticalBackgroundBrush",
+        Status.REVIEW => "SystemFillColorCautionBackgroundBrush",
         _ => "SystemFillColorSolidNeutralBackgroundBrush"
     });
 
-    public Brush EstadoColor => Recurso(_estado switch
+    public Brush StatusColor => Resource(_status switch
     {
-        Estado.OK => "SystemFillColorSuccessBrush",
-        Estado.EXPUESTO or Estado.ERROR => "SystemFillColorCriticalBrush",
-        Estado.REVISAR => "SystemFillColorCautionBrush",
+        Status.OK => "SystemFillColorSuccessBrush",
+        Status.EXPOSED or Status.ERROR => "SystemFillColorCriticalBrush",
+        Status.REVIEW => "SystemFillColorCautionBrush",
         _ => "TextFillColorTertiaryBrush"
     });
 
-    public Brush SeveridadColor => Recurso(C.Severidad switch
+    public Brush SeverityColor => Resource(C.Severity switch
     {
-        "Alta" => "SystemFillColorCriticalBrush",
-        "Media" => "SystemFillColorCautionBrush",
+        "High" => "SystemFillColorCriticalBrush",
+        "Medium" => "SystemFillColorCautionBrush",
         _ => "ControlStrongStrokeColorDefaultBrush"
     });
 
-    private static Brush Recurso(string clave) =>
-        Application.Current.Resources.TryGetValue(clave, out var b) && b is Brush br ? br : new SolidColorBrush(Microsoft.UI.Colors.Gray);
+    private static Brush Resource(string key) =>
+        Application.Current.Resources.TryGetValue(key, out var b) && b is Brush br ? br : new SolidColorBrush(Microsoft.UI.Colors.Gray);
 
     public event PropertyChangedEventHandler? PropertyChanged;
-    private void Notificar([CallerMemberName] string? p = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
+    private void Notify([CallerMemberName] string? p = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
 }

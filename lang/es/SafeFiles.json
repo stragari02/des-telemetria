@@ -1,0 +1,10 @@
+{
+  "Protected path: {0}": "Ruta protegida: {0}",
+  "It no longer exists": "Ya no existe",
+  "Could not send to the Recycle Bin (code {0}): {1}": "No se pudo enviar a la papelera (código {0}): {1}",
+  "It was deleted permanently because it did not fit in the Recycle Bin (you accepted the Windows warning): {0}": "Se eliminó definitivamente porque no cabía en la papelera (lo aceptaste en el aviso de Windows): {0}",
+  "Something already exists at the original path; it is not overwritten: {0}": "Ya existe algo en la ruta original; no se sobrescribe: {0}",
+  "It is not in the Recycle Bin (was it emptied?)": "No está en la papelera (¿se vació?)",
+  "Something already exists at the original path: {0}": "Ya existe algo en la ruta original: {0}",
+  "mklink failed": "mklink falló"
+}

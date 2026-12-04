@@ -1,0 +1,86 @@
+{
+  "_comment": "Names used by the Spanish version. The app (Core/Migration.cs) and lib/DesTelemetria.psm1 use this map to convert the data saved before the change to English. The originals are kept in legacy/.",
+  "Folders": {
+    "respaldos": "backups",
+    "escaneo": "data",
+    "cuarentena": "quarantine",
+    "reportes": "reports"
+  },
+  "FilePrefixes": {
+    "respaldo-": "backup-",
+    "restaurado-respaldo-": "restored-backup-",
+    "auditoria-": "audit-"
+  },
+  "DataFiles": {
+    "archivos.json": "files.json",
+    "persistencia.json": "persistence.json",
+    "inventario.json": "inventory.json",
+    "red-conocidas.json": "network-known.json",
+    "red-local.json": "local-network.json",
+    "red-local-conocidos.json": "local-network-known.json"
+  },
+  "Keys": {
+    "Tipo": "Type",
+    "Existia": "Existed",
+    "Valor": "Value",
+    "TipoValor": "ValueKind",
+    "Servicio": "Service",
+    "EstabaCorriendo": "WasRunning",
+    "Tareas": "Tasks",
+    "Estado": "State",
+    "Regla": "Rule",
+    "Creada": "Created",
+    "Habilitado": "Enabled",
+    "Archivo": "File",
+    "Contenido": "Content",
+    "Ambito": "Scope",
+    "Clase": "Kind",
+    "Quitadas": "Removed",
+    "Fecha": "Date",
+    "Herramienta": "Tool",
+    "Motivo": "Reason",
+    "Metodo": "Method",
+    "EsDirectorio": "IsDirectory",
+    "Destino": "Target",
+    "Tamano": "Size",
+    "Zona": "Zone",
+    "Sesion": "Session",
+    "Servicios": "Services",
+    "Inicio": "Startup",
+    "Ejecutables": "Executables",
+    "Sospechosos": "Suspicious",
+    "Criticos": "Critical",
+    "Avisos": "Warnings",
+    "SinFirma": "Unsigned",
+    "Subred": "Subnet",
+    "Dispositivos": "Devices",
+    "Nuevos": "New"
+  },
+  "Values": {
+    "Type": {
+      "Servicio": "Service",
+      "Tarea": "Task",
+      "FirewallPrograma": "FirewallProgram",
+      "Inicio": "Startup",
+      "Texto": "Text",
+      "Cuarentena": "Quarantine",
+      "Eliminado": "Deleted",
+      "Archivo": "File",
+      "Enlace": "Link"
+    },
+    "Tool": {
+      "Accesos y rutas": "Shortcuts and paths",
+      "Analizador de archivos": "File analyzer",
+      "Espacio en disco": "Disk space"
+    },
+    "Method": {
+      "Papelera": "RecycleBin"
+    }
+  },
+  "Themes": {
+    "luna": "moon",
+    "fiordo": "fjord",
+    "ambar": "amber",
+    "grulla": "crane"
+  }
+}

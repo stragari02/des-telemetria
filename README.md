@@ -1,72 +1,84 @@
 # des-telemetry
 
-Una app para Windows que te ayuda a **ver y controlar qué datos envía tu PC**, a **encontrar cosas sospechosas** y a **mantener el equipo limpio**. Antes de cambiar algo, la app guarda cómo estaba, así que **todo se puede deshacer**.
+A Windows app that helps you **see and control what data your PC sends**, **find suspicious things** and **keep the computer clean**. Before changing anything, the app saves how it was, so **everything can be undone**.
 
-## Qué puedes hacer
+The app and the scripts are available in **English** (default) and **Spanish**: choose the language in *Settings › Language*.
 
-**Privacidad**
-- **Telemetría:** mira qué datos envían Windows y tus programas, y apágalo con un interruptor.
-- **Red:** qué programas se conectan a Internet y a dónde. Puedes bloquear los que quieras.
-- **Consultas DNS:** a qué páginas intenta conectarse cada programa.
-- **Limpiador de metadatos:** quita la ubicación GPS y otros datos ocultos de tus fotos y documentos. Crea una copia limpia y no toca el original.
-- **Privacidad en uso:** qué apps usaron tu cámara, micrófono o ubicación, y cuándo.
+## What you can do
 
-**Seguridad**
-- **Persistencia:** todo lo que se abre solo al encender el equipo.
-- **Endurecimiento:** una nota de 0 a 100 de las protecciones de Windows y cómo mejorarla.
-- **Eventos de seguridad:** lo sospechoso que ha pasado en el equipo (cuentas nuevas, registros borrados…).
-- **Escáner de red local:** qué aparatos hay en tu red y qué puertas tienen abiertas.
-- **Analizador de archivos:** revisa tus descargas. Si encuentra un virus, puedes **desinfectarlo**, ponerlo en **cuarentena** o **eliminarlo**, y antes lo detiene si se está ejecutando.
+**Privacy**
+- **Telemetry:** see what data Windows and your programs send, and turn it off with a switch.
+- **Network:** which programs connect to the Internet and where to. You can block the ones you want.
+- **DNS queries by app:** which sites each program tries to reach.
+- **Metadata cleaner:** removes the GPS location and other hidden data from your photos and documents. It makes a clean copy and does not touch the original.
+- **Privacy in use:** which apps used your camera, microphone or location, and when.
 
-**Sistema**
-- **Limpiador de PC:** borra temporales y cachés que no sirven.
-- **Espacio en disco:** archivos duplicados, carpetas vacías, archivos enormes y restos de proyectos viejos. También limpia otros Windows, Linux (WSL) o Docker que tengas en el equipo.
-- **Accesos y rutas:** accesos directos rotos y carpetas que sobran en el PATH.
-- **Salud del sistema:** estado de los discos, actualizaciones pendientes y errores graves de Windows.
-- **Sesiones guardadas:** todo lo que ha cambiado la app, para deshacerlo cuando quieras.
-- **Procesos:** qué se está ejecutando ahora y quién lo firmó.
+**Security**
+- **Persistence:** everything that opens by itself when the computer starts.
+- **Hardening:** a score from 0 to 100 of the Windows protections and how to improve it.
+- **Security events:** suspicious things that happened on the computer (new accounts, cleared logs…).
+- **Local network scanner:** which devices are on your network and which ports they have open.
+- **File analyzer:** checks your downloads. If it finds a virus, you can **disinfect** it, put it in **quarantine** or **delete** it, and it stops it first if it is running.
 
-**Apariencia**
-- **Temas:** cuatro combinaciones de colores (Luna de Ciruela, Niebla de Fiordo, Brote de Ámbar y Grulla de Papel).
+**System**
+- **PC cleaner:** deletes temporary files and caches that are of no use.
+- **Disk space:** duplicate files, empty folders, huge files and leftovers of old projects. It also cleans other Windows, Linux (WSL) or Docker installations on the computer.
+- **Shortcuts and paths:** broken shortcuts and folders that are left over in the PATH.
+- **System health:** state of the disks, pending updates and serious Windows errors.
+- **Saved sessions:** everything the app has changed, to undo it whenever you want.
+- **Processes:** what is running right now and who signed it.
 
-## Cómo empezar
+**Settings**
+- **Themes:** a futuristic HUD look with five color schemes (Neon HUD, the default, Plum Moon, Fjord Mist, Amber Sprout and Paper Crane), and an optional **glass** effect: the desktop shows through the window, blurred (acrylic).
+- **Language:** English or Spanish.
 
-Necesitas Windows 10 u 11. Para compilar la app hace falta el [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0).
+## Getting started
 
-```powershell
-.\App.ps1          # compila la app la primera vez y la abre
-.\App.ps1 -Admin   # lo mismo, con permisos de administrador
-```
-
-Sin permisos de administrador la app funciona igual, pero algunas cosas del sistema solo se pueden ver, no cambiar. El botón de arriba a la derecha la vuelve a abrir como administrador.
-
-¿Prefieres la consola? También hay scripts sin ventana:
+You need Windows 10 or 11. To build the app you need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
-.\Auditar.ps1           # revisa el equipo y crea un informe (no cambia nada)
-.\Aplicar.ps1 -WhatIf   # muestra lo que cambiaría, sin cambiarlo
-.\Aplicar.ps1           # aplica los ajustes recomendados (guarda un respaldo)
-.\Revertir.ps1          # deshace el último cambio
+.\App.ps1          # builds the app the first time and opens it
+.\App.ps1 -Admin   # the same, with administrator rights
 ```
 
-## ¿Es seguro?
+Without administrator rights the app works the same, but some system settings can only be viewed, not changed. The button at the top right opens it again as administrator.
 
-- **Siempre se puede volver atrás.** Antes de cada cambio se guarda el estado anterior. Lo deshaces desde «Sesiones guardadas» o con `Revertir.ps1`.
-- **No borra tus cosas sin avisar.** Lo que elimina va a la papelera; solo los temporales y las cachés se borran directamente, porque los programas los vuelven a crear.
-- **No desinstala programas** ni toca el antivirus de Windows ni Windows Update.
-- **No tiene telemetría** ni envía tus datos a ningún servidor.
-- **Tus datos se quedan en tu PC.** Respaldos, resultados de análisis, cuarentena e informes se guardan en carpetas locales que nunca se suben a este repositorio (ver `.gitignore`).
+Prefer the console? There are also scripts without a window:
 
-## Cómo está organizado
+```powershell
+.\Audit.ps1             # checks the computer and creates a report (changes nothing)
+.\Apply.ps1 -WhatIf     # shows what it would change, without changing it
+.\Apply.ps1             # applies the recommended settings (saves a backup)
+.\Revert.ps1            # undoes the last change
+```
 
-| Carpeta o archivo | Qué es |
+The scripts use the language chosen in the app (English if none was chosen). Add `-Language es` or `-Language en` to override it.
+
+## Is it safe?
+
+- **You can always go back.** Before every change the previous state is saved. You undo it from «Saved sessions» or with `Revert.ps1`.
+- **It does not delete your things without warning.** What it removes goes to the recycle bin; only temporary files and caches are deleted directly, because programs create them again.
+- **It does not uninstall programs** or touch the Windows antivirus or Windows Update.
+- **It has no telemetry** and does not send your data to any server.
+- **Your data stays on your PC.** Backups, analysis results, quarantine and reports are saved in local folders that are never uploaded to this repository (see `.gitignore`).
+
+> **Warning.** This app changes sensitive settings of Windows and your programs, and every tool that does so shows a warning. Know the consequences before enabling or disabling anything: changes are designed to be reversible, but they can still affect how your computer works. Use it at your own risk; the developer is not responsible for the consequences.
+
+### Coming from the Spanish version
+
+Data saved by earlier versions (`respaldos/`, `escaneo/`, `cuarentena/`, `reportes/`) is converted automatically the first time the app or a script starts: backups keep working and can still be undone. The original folders are moved, untouched, to `legacy/`, and what was done is written to `data/migration.log`.
+
+## How it is organized
+
+| Folder or file | What it is |
 |---|---|
-| `app/DesTelemetria.App/` | La app (WinUI 3 y .NET 8) |
-| `lib/` | El motor que usan los scripts de PowerShell |
-| `catalogo.json` | Los ajustes que se revisan. Tiene dos partes: **Controles**, que valen para cualquier equipo, y **Reglas**, que solo se activan si la app encuentra ese programa o fabricante en tu equipo (por ejemplo, los consejos de Dell solo aparecen si tienes software de Dell). Para añadir un ajuste, agrega una entrada en la parte que corresponda |
-| `firmas.json` | Pistas para reconocer la telemetría de las apps |
-| `Auditar.ps1`, `Aplicar.ps1`, `Revertir.ps1`, `App.ps1` | Los scripts |
+| `app/DesTelemetria.App/` | The app (WinUI 3 and .NET 8) |
+| `lib/` | The engine used by the PowerShell scripts, and `legacy.json` (names used by the Spanish version) |
+| `lang/es/` | Spanish translations, shared by the app and the scripts. The English text is the key |
+| `catalog.json` | The settings that are checked. It has two parts: **Controls**, which apply to any computer, and **Rules**, which only turn on if the app finds that program or manufacturer on your computer (for example, the Dell tips only appear if you have Dell software). To add a setting, add an entry in the right part; its texts in other languages go in `Translations` |
+| `signatures.json` | Hints to recognize app telemetry |
+| `Audit.ps1`, `Apply.ps1`, `Revert.ps1`, `App.ps1` | The scripts |
 
-## Créditos
+## Credits
 
-Los iconos son de [Font Awesome Free](https://fontawesome.com) 7.3.1: iconos con licencia CC BY 4.0 y fuentes con SIL OFL 1.1. Detalle en `app/DesTelemetria.App/Assets/FontAwesome/LICENSE.txt`.
+The icons are from [Font Awesome Free](https://fontawesome.com) 7.3.1: icons under the CC BY 4.0 license and fonts under SIL OFL 1.1. Details in `app/DesTelemetria.App/Assets/FontAwesome/LICENSE.txt`.

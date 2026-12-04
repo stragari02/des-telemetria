@@ -1,0 +1,4 @@
+{
+  "The executable path is unknown (open the app as administrator).": "No se conoce la ruta del ejecutable (abre la app como administrador).",
+  "{0} is a core Windows component: blocking it would cut the network of the whole system (DNS, updates, services).": "{0} es un componente central de Windows: bloquearlo cortaría la red de todo el sistema (DNS, actualizaciones, servicios)."
+}

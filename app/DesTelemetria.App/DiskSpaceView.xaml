@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.DiskSpaceView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <InfoBar x:Name="InfoResult" IsClosable="True" />
+
+        <!-- Header + disk -->
+        <Grid Grid.Row="1" ColumnSpacing="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{local:Tr Text='Disk space'}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                           Text="{local:Tr Text='Finds duplicates, generated folders of abandoned projects, empty folders and what takes up the most. What you delete goes to the Recycle Bin and can be undone from «Saved sessions».'}" />
+            </StackPanel>
+            <Border Grid.Column="1" Padding="14,10" CornerRadius="3" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel Spacing="6">
+                    <Grid>
+                        <TextBlock x:Name="TxtDrive" Text="{local:Tr Text='Disk'}" FontWeight="SemiBold" />
+                        <TextBlock x:Name="TxtDisk" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                    <ProgressBar x:Name="DiskBar" Maximum="100" Height="8" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Analyzed folders + actions -->
+        <Grid Grid.Row="2" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{local:Tr Text='Analyze:'}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
+                <StackPanel x:Name="RootsPanel" Orientation="Horizontal" Spacing="6" />
+            </ScrollViewer>
+            <Button Grid.Column="2" Click="AddFolder_Click" ToolTipService.ToolTip="{local:Tr Text='Add another folder or drive to the analysis'}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF65E;" FontSize="14" /><TextBlock Text="{local:Tr Text='Add folder'}" /></StackPanel>
+            </Button>
+            <Button Grid.Column="3" Content="{local:Tr Text='Reset'}" Click="Reset_Click" ToolTipService.ToolTip="{local:Tr Text='Go back to analyzing only your user folder'}" />
+            <Button x:Name="BtnAnalyze" Grid.Column="4" Click="Analyze_Click" Style="{StaticResource AccentButtonStyle}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon x:Name="IcoAnalyze" FontFamily="{StaticResource FaSolid}" Glyph="&#xF002;" FontSize="14" /><TextBlock x:Name="TxtAnalyze" Text="{local:Tr Text='Analyze'}" /></StackPanel>
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="3" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <SelectorBar x:Name="Sections" SelectionChanged="Sections_SelectionChanged">
+                <SelectorBarItem x:Name="SecDrives" Tag="drives" Text="{local:Tr Text='Drives and systems'}" IsSelected="True" />
+                <SelectorBarItem x:Name="SecDup" Tag="dup" Text="{local:Tr Text='Duplicates'}" />
+                <SelectorBarItem x:Name="SecDev" Tag="dev" Text="{local:Tr Text='Development junk'}" />
+                <SelectorBarItem x:Name="SecEmpty" Tag="empty" Text="{local:Tr Text='Empty folders'}" />
+                <SelectorBarItem x:Name="SecLarge" Tag="large" Text="{local:Tr Text='Large files'}" />
+                <SelectorBarItem x:Name="SecFolders" Tag="folders" Text="{local:Tr Text='Folders'}" />
+            </SelectorBar>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Click="Recommended_Click" AutomationProperties.Name="{local:Tr Text='Check recommended'}" ToolTipService.ToolTip="{local:Tr Text='Check recommended'}">
+                    <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xE2CA;" FontSize="14" />
+                </Button>
+                <Button Content="{local:Tr Text='Uncheck all'}" Click="UncheckAll_Click" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="4">
+            <StackPanel x:Name="ListPanel" Spacing="6" Padding="0,0,12,0" />
+        </ScrollViewer>
+
+        <!-- Bottom bar -->
+        <Grid Grid.Row="5" Padding="16,12" ColumnSpacing="12" CornerRadius="3"
+              Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{StaticResource HudStrokeBrush}" BorderThickness="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Spacing="4">
+                <TextBlock x:Name="TxtTotal" Text="{local:Tr Text='Not analyzed'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock x:Name="TxtProgress" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <ProgressBar x:Name="Bar" IsIndeterminate="True" Visibility="Collapsed" />
+            </StackPanel>
+            <Button x:Name="BtnRecycle" Grid.Column="1" Click="Recycle_Click" Style="{StaticResource AccentButtonStyle}" IsEnabled="False" Padding="20,8">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF2ED;" FontSize="15" /><TextBlock x:Name="TxtRecycle" Text="{local:Tr Text='Send to the Recycle Bin'}" FontWeight="SemiBold" /></StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>

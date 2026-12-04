@@ -1,0 +1,2907 @@
+{
+  "_doc": "Catalog of telemetry controls. Read by Audit/Apply/Revert.ps1 and by the WinUI app. «Controls» apply to any computer; each entry in «Rules» adds its controls only when its software is detected on the computer (installed programs, services, paths or commands). Title/Why/Note are in English; «Translations» holds them in other languages. Fields: see README.md",
+  "Controls": [
+    {
+      "Id": "WIN-TEL-01",
+      "Category": "Windows - Telemetry",
+      "Title": "Set diagnostic data to the minimum by policy",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Without a policy, Windows or an update can go back to \"Optional\" (full sending of usage, Edge browsing and apps).",
+      "Note": "On Windows Pro the effective minimum is 1 (Required); the value 0 is only honored on Enterprise/Education. That is why it is combined with WIN-SVC-01 (turn off DiagTrack).",
+      "Name": "AllowTelemetry",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Fijar datos de diagnóstico al mínimo por directiva",
+          "Why": "Sin directiva, Windows o una actualización puede volver a \"Opcional\" (envío completo de uso, navegación en Edge y apps).",
+          "Note": "En Windows Pro el mínimo efectivo es 1 (Requerido); el valor 0 solo se respeta en Enterprise/Education. Por eso se combina con WIN-SVC-01 (apagar DiagTrack)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-02",
+      "Category": "Windows - Telemetry",
+      "Title": "Block downloading the remote configuration (OneSettings)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "OneSettings lets Microsoft change remotely what is collected and how often.",
+      "Name": "DisableOneSettingsDownloads",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Bloquear descarga de configuración remota (OneSettings)",
+          "Why": "OneSettings permite a Microsoft cambiar de forma remota qué se recolecta y con qué frecuencia."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-03",
+      "Category": "Windows - Telemetry",
+      "Title": "Do not show feedback requests",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Feedback Hub surveys that are linked to your device identifier.",
+      "Name": "DoNotShowFeedbackNotifications",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No mostrar solicitudes de comentarios",
+          "Why": "Encuestas de Feedback Hub que se asocian a tu identificador de dispositivo."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-04",
+      "Category": "Windows - Telemetry",
+      "Title": "Do not include the computer name in telemetry",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "The computer name often contains your name and makes identification easier.",
+      "Name": "AllowDeviceNameInTelemetry",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No incluir el nombre del equipo en la telemetría",
+          "Why": "El nombre del equipo suele contener tu nombre y facilita la identificación."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-05",
+      "Category": "Windows - Telemetry",
+      "Title": "Limit the collection of diagnostic logs",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Prevents uploading additional diagnostic logs on demand.",
+      "Name": "LimitDiagnosticLogCollection",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Limitar recolección de registros de diagnóstico",
+          "Why": "Impide subir logs de diagnóstico adicionales a demanda."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-06",
+      "Category": "Windows - Telemetry",
+      "Title": "Limit the memory dumps that are sent",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Memory dumps can contain fragments of documents, passwords in RAM, etc.",
+      "Name": "LimitDumpCollection",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Limitar volcados de memoria enviados",
+          "Why": "Los volcados de memoria pueden contener fragmentos de documentos, contraseñas en RAM, etc."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-07",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the Customer Experience Improvement Program (CEIP)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Legacy collection of system usage (SQM).",
+      "Name": "CEIPEnable",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el Programa de mejora de la experiencia del cliente (CEIP)",
+          "Why": "Recolección heredada de uso del sistema (SQM)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-08",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off Application Impact Telemetry",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Records which programs you run and how they behave.",
+      "Name": "AITEnable",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar telemetría de aplicaciones (Application Impact Telemetry)",
+          "Why": "Registra qué programas ejecutas y cómo se comportan."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-09",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the software inventory (Inventory Collector)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sends the list of installed programs, drivers and files.",
+      "Name": "DisableInventory",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el inventario de software (Inventory Collector)",
+          "Why": "Envía el listado de programas, drivers y archivos instalados."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-10",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off Steps Recorder",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It can capture screens and user actions.",
+      "Name": "DisableUAR",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar la grabación de pasos (Steps Recorder)",
+          "Why": "Puede capturar pantallas y acciones del usuario."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-11",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off Windows Error Reporting (WER)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Every crash sends process data, loaded modules and, sometimes, memory.",
+      "Note": "You will lose the automatic search for solutions to errors; it rarely helps for home use.",
+      "Name": "Disabled",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Informe de errores de Windows (WER)",
+          "Why": "Cada bloqueo envía datos del proceso, módulos cargados y, a veces, memoria.",
+          "Note": "Perderás la búsqueda automática de soluciones a errores; casi nunca aporta en uso doméstico."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-12",
+      "Category": "Windows - Telemetry",
+      "Title": "The MRT tool does not report infections to Microsoft",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sends the results of the monthly MSRT scan.",
+      "Name": "DontReportInfectionInformation",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\MRT",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "La herramienta MRT no informa infecciones a Microsoft",
+          "Why": "Envía resultados del escaneo mensual de MSRT."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-13",
+      "Category": "Windows - Telemetry",
+      "Title": "Do not share handwriting data",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Handwriting samples sent to \"improve recognition\".",
+      "Name": "PreventHandwritingDataSharing",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\TabletPC",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No compartir datos de escritura a mano",
+          "Why": "Muestras de escritura enviadas para \"mejorar el reconocimiento\"."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-14",
+      "Category": "Windows - Telemetry",
+      "Title": "Do not send handwriting error reports",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Same as the previous one, for recognition errors.",
+      "Name": "PreventHandwritingErrorReports",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No enviar informes de error de escritura a mano",
+          "Why": "Igual que el anterior, para errores de reconocimiento."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TEL-15",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the Program Compatibility Assistant",
+      "Severity": "Medium",
+      "Level": "Aggressive",
+      "Type": "Reg",
+      "Why": "Monitors every program you run to detect compatibility problems.",
+      "Note": "You will no longer see \"this program might not have installed correctly\" warnings.",
+      "Name": "DisablePCA",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el Asistente de compatibilidad de programas",
+          "Why": "Monitoriza cada programa ejecutado para detectar problemas de compatibilidad.",
+          "Note": "Dejarás de ver avisos de \"este programa puede no haberse instalado correctamente\"."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SVC-01",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the \"Connected User Experiences and Telemetry\" service (DiagTrack)",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Service",
+      "Why": "It is the main agent that packages and uploads Windows telemetry. It comes enabled with automatic start.",
+      "Note": "No effect on normal use. Windows Update keeps working.",
+      "StartType": "Disabled",
+      "Service": "DiagTrack",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el servicio \"Experiencias del usuario y telemetría asociadas\" (DiagTrack)",
+          "Why": "Es el agente principal que empaqueta y sube la telemetría de Windows. Viene activo y con inicio automático.",
+          "Note": "Sin efectos en el uso normal. Windows Update sigue funcionando."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SVC-02",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the WAP push message routing service (dmwappushservice)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Service",
+      "Why": "Auxiliary DiagTrack channel to receive collection orders.",
+      "Note": "It is only needed if the computer is enrolled in a corporate MDM (Intune).",
+      "StartType": "Disabled",
+      "Service": "dmwappushservice",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el enrutador de mensajes WAP push (dmwappushservice)",
+          "Why": "Canal auxiliar de DiagTrack para recibir órdenes de recolección.",
+          "Note": "Solo es necesario si el equipo está inscrito en una MDM corporativa (Intune)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SVC-03",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the \"Inventory and Compatibility Appraisal service\"",
+      "Severity": "Medium",
+      "Level": "Aggressive",
+      "Type": "Service",
+      "Why": "Collects hardware/software inventory for the compatibility appraiser (it feeds telemetry).",
+      "Note": "It may delay the offer of major Windows version upgrades (feature updates).",
+      "StartType": "Disabled",
+      "Service": "InventorySvc",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar \"Servicio de inventario y evaluación de compatibilidad\"",
+          "Why": "Recopila inventario de hardware/software para el evaluador de compatibilidad (alimenta la telemetría).",
+          "Note": "Puede retrasar la oferta de actualizaciones de versión mayor de Windows (feature updates)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SVC-04",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the Program Compatibility Assistant service",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Service",
+      "Why": "Watches program execution (see WIN-TEL-15).",
+      "StartType": "Disabled",
+      "Service": "PcaSvc",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el servicio del Asistente de compatibilidad de programas",
+          "Why": "Vigila la ejecución de programas (ver WIN-TEL-15)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SVC-05",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off \"Windows Health and Optimized Experiences\"",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Service",
+      "Why": "24H2+ service that evaluates the device state and reports it for \"optimized\" experiences.",
+      "Note": "Poorly documented service; if something in Settings fails, revert it.",
+      "StartType": "Disabled",
+      "Service": "whesvc",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar \"Windows Health and Optimized Experiences\"",
+          "Why": "Servicio de 24H2+ que evalúa el estado del dispositivo y reporta para experiencias \"optimizadas\".",
+          "Note": "Servicio poco documentado; si algo de Configuración falla, reviértelo."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SVC-06",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the Downloaded Maps Manager",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Service",
+      "Why": "Contacts map servers periodically even if you do not use the Maps app.",
+      "StartType": "Disabled",
+      "Service": "MapsBroker",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el administrador de mapas descargados",
+          "Why": "Contacta servidores de mapas periódicamente aunque no uses la app Mapas."
+        }
+      }
+    },
+    {
+      "Id": "WIN-FW-01",
+      "Category": "Windows - Telemetry",
+      "Title": "Firewall rule: block outbound traffic of the DiagTrack service",
+      "Severity": "High",
+      "Level": "Aggressive",
+      "Type": "Firewall",
+      "Why": "Defense in depth: even if an update re-enables DiagTrack, it will not be able to reach the Internet. There is a Windows rule that explicitly ALLOWS it.",
+      "Note": "Better than editing the hosts file (Defender flags it as hijacking and Windows ignores hosts for some domains).",
+      "Rule": "DesTelemetria-Block-DiagTrack",
+      "FirewallService": "DiagTrack",
+      "Translations": {
+        "es": {
+          "Title": "Regla de firewall: bloquear salida del servicio DiagTrack",
+          "Why": "Defensa en profundidad: aunque una actualización reactive DiagTrack, no podrá salir a Internet. Existe una regla de Windows que lo PERMITE explícitamente.",
+          "Note": "Preferible a editar el archivo hosts (Defender lo marca como secuestro y Windows ignora hosts para algunos dominios)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-LOG-01",
+      "Category": "Windows - Telemetry",
+      "Title": "Turn off the local \"Program-Telemetry\" log",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "EventLog",
+      "Why": "Local log that feeds application telemetry; it usually holds many accumulated events.",
+      "Log": "Microsoft-Windows-Application-Experience/Program-Telemetry",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el registro local \"Program-Telemetry\"",
+          "Why": "Registro local que alimenta a la telemetría de aplicaciones; suele acumular muchos eventos."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-01",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off the Compatibility Appraiser",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Scans all the installed software and sends the result. It is one of the most telemetry-intensive tasks.",
+      "Task": "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el Evaluador de compatibilidad (Compatibility Appraiser)",
+          "Why": "Escanea todo el software instalado y envía el resultado. Es de las tareas más intensivas en telemetría."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-02",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off MareBackup",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Copies the compatibility appraiser data to be sent.",
+      "Task": "\\Microsoft\\Windows\\Application Experience\\MareBackup",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar MareBackup",
+          "Why": "Copia los datos del evaluador de compatibilidad para su envío."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-03",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off PcaPatchDbTask",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Task",
+      "Why": "Updates the Compatibility Assistant database.",
+      "Task": "\\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar PcaPatchDbTask",
+          "Why": "Actualiza la base del Asistente de compatibilidad."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-04",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off Autochk\\Proxy",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Collects SQM data from chkdsk and hands it to the CEIP.",
+      "Task": "\\Microsoft\\Windows\\Autochk\\Proxy",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Autochk\\Proxy",
+          "Why": "Recopila datos SQM de chkdsk y los entrega al CEIP."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-05",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off CEIP tasks (Consolidator, UsbCeip)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Consolidator sends the CEIP package; UsbCeip, data about your USB devices.",
+      "Task": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar tareas del CEIP (Consolidator, UsbCeip)",
+          "Why": "Consolidator envía el paquete CEIP; UsbCeip, datos de tus dispositivos USB."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-06",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off \"Device Information\" (Device / Device User)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Collects computer and user information for the telemetry service.",
+      "Task": "\\Microsoft\\Windows\\Device Information\\*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar \"Device Information\" (Device / Device User)",
+          "Why": "Recolecta información del equipo y del usuario para el servicio de telemetría."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-07",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off Feedback tasks (DmClient)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Downloads collection scenarios and sends feedback/surveys.",
+      "Task": "\\Microsoft\\Windows\\Feedback\\Siuf\\*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar tareas de Feedback (DmClient)",
+          "Why": "Descarga escenarios de recolección y envía comentarios/encuestas."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-08",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off feature usage reporting (UsageDataReporting/Flushing/Receiver)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Sends which Windows features you use and how often.",
+      "Note": "Some of these tasks are protected (they belong to SYSTEM); if it fails, it is noted in the log.",
+      "Task": "\\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageData*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar reporte de uso de funciones (UsageDataReporting/Flushing/Receiver)",
+          "Why": "Envía qué funciones de Windows usas y con qué frecuencia.",
+          "Note": "Algunas de estas tareas están protegidas (pertenecen a SYSTEM); si falla, queda indicado en el log."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-09",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off the OneSettings refresh",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Task",
+      "Why": "Downloads the remote telemetry configuration (complements WIN-TEL-02).",
+      "Task": "\\Microsoft\\Windows\\Flighting\\OneSettings\\RefreshCache",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar refresco de OneSettings",
+          "Why": "Descarga la configuración remota de telemetría (complementa WIN-TEL-02)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-10",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off Maps tasks",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "They check for map updates even if you do not use the app.",
+      "Task": "\\Microsoft\\Windows\\Maps\\*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar tareas de Mapas",
+          "Why": "Comprueban actualizaciones de mapas aunque no uses la app."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-11",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off performance feedback prompts",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Asks for feedback linked to performance traces.",
+      "Task": "\\Microsoft\\Windows\\PerformanceTrace\\ShowFeedbackToast",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar avisos de feedback de rendimiento",
+          "Why": "Solicita comentarios ligados a trazas de rendimiento."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-12",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off SustainabilityTelemetry",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "New telemetry task about power consumption/usage.",
+      "Task": "\\Microsoft\\Windows\\Sustainability\\SustainabilityTelemetry",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar SustainabilityTelemetry",
+          "Why": "Tarea nueva de telemetría de consumo energético/uso."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-13",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off sending the error queue (QueueReporting)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Uploads the accumulated error reports.",
+      "Task": "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar envío de la cola de errores (QueueReporting)",
+          "Why": "Sube los informes de error acumulados."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-14",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off CloudExperienceHost\\CreateObjectTask",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Task",
+      "Why": "Launches \"Let's finish setting up your device\" screens (selling Microsoft 365/OneDrive/Game Pass).",
+      "Task": "\\Microsoft\\Windows\\CloudExperienceHost\\CreateObjectTask",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar CloudExperienceHost\\CreateObjectTask",
+          "Why": "Lanza pantallas \"Terminemos de configurar tu dispositivo\" (venta de Microsoft 365/OneDrive/Game Pass)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-TSK-15",
+      "Category": "Windows - Tasks",
+      "Title": "Turn off the OneDrive reporting task",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Task",
+      "Why": "Sends OneDrive usage statistics.",
+      "Task": "\\OneDrive Reporting Task-*",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar la tarea de reporte de OneDrive",
+          "Why": "Envía estadísticas de uso de OneDrive."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-01",
+      "Category": "Windows - Ads",
+      "Title": "Turn off the advertising ID by policy",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Even if it is off for your user, without a policy any new profile or reset turns it back on.",
+      "Name": "DisabledByGroupPolicy",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el ID de publicidad por directiva",
+          "Why": "Aunque esté apagado para tu usuario, sin directiva cualquier perfil nuevo o reset lo reactiva."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-02",
+      "Category": "Windows - Ads",
+      "Title": "Prevent the silent installation of sponsored apps",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "If it is on, Windows can install promoted apps without asking (that is why TikTok, Solitaire, etc. show up).",
+      "Name": "SilentInstalledAppsEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Impedir instalación silenciosa de apps patrocinadas",
+          "Why": "Si está activo, Windows puede instalar apps promocionadas sin preguntar (por eso aparecen TikTok, Solitaire, etc.)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-03",
+      "Category": "Windows - Ads",
+      "Title": "Remove suggestions in Settings/Start",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It comes enabled. Ads based on your usage.",
+      "Name": "SystemPaneSuggestionsEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar sugerencias en Configuración/Inicio",
+          "Why": "Viene activo. Anuncios basados en tu uso."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-04",
+      "Category": "Windows - Ads",
+      "Title": "Remove Windows \"tips and suggestions\"",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It comes enabled. Promotional notifications based on what you do.",
+      "Name": "SoftLandingEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar \"consejos y sugerencias\" de Windows",
+          "Why": "Viene activo. Notificaciones promocionales basadas en lo que haces."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-05",
+      "Category": "Windows - Ads",
+      "Title": "Remove tips when using Windows (338389)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It comes enabled out of the box.",
+      "Name": "SubscribedContent-338389Enabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar consejos al usar Windows (338389)",
+          "Why": "Viene activo de fábrica."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-06",
+      "Category": "Windows - Ads",
+      "Title": "Remove suggestions in Start (338388)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Ads in the Start menu.",
+      "Name": "SubscribedContent-338388Enabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar sugerencias en Inicio (338388)",
+          "Why": "Anuncios en el menú Inicio."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-07",
+      "Category": "Windows - Ads",
+      "Title": "Remove suggested content in Settings (353694)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Promotional content in the Settings app.",
+      "Name": "SubscribedContent-353694Enabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar contenido sugerido en Configuración (353694)",
+          "Why": "Contenido promocional en la app Configuración."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-08",
+      "Category": "Windows - Ads",
+      "Title": "Remove suggested content in Settings (353696)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Promotional content in the Settings app.",
+      "Name": "SubscribedContent-353696Enabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar contenido sugerido en Configuración (353696)",
+          "Why": "Contenido promocional en la app Configuración."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-09",
+      "Category": "Windows - Ads",
+      "Title": "Remove the \"welcome experience\" after updates",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Marketing screens after every update.",
+      "Name": "SubscribedContent-310093Enabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar la \"experiencia de bienvenida\" tras actualizaciones",
+          "Why": "Pantallas de marketing tras cada actualización."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-10",
+      "Category": "Windows - Ads",
+      "Title": "Do not reinstall preinstalled apps",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Prevents promoted apps from coming back after you uninstall them.",
+      "Name": "PreInstalledAppsEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No reinstalar apps preinstaladas",
+          "Why": "Evita que vuelvan apps promocionadas tras desinstalarlas."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-11",
+      "Category": "Windows - Ads",
+      "Title": "Do not reinstall manufacturer (OEM) apps",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Same as the previous one, for manufacturer apps.",
+      "Name": "OemPreInstalledAppsEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No reinstalar apps del fabricante (OEM)",
+          "Why": "Igual que el anterior para apps del fabricante."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-12",
+      "Category": "Windows - Ads",
+      "Title": "Remove \"Let's finish setting up your device\"",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Screen that sells Microsoft services.",
+      "Name": "ScoobeSystemSettingEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar \"Terminemos de configurar tu dispositivo\"",
+          "Why": "Pantalla de venta de servicios Microsoft."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-13",
+      "Category": "Windows - Ads",
+      "Title": "Remove recommendations (promotions) in the Start menu",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "App and content recommendations in Start.",
+      "Name": "Start_IrisRecommendations",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar recomendaciones (promociones) en el menú Inicio",
+          "Why": "Recomendaciones de apps y contenido en Inicio."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-14",
+      "Category": "Windows - Ads",
+      "Title": "Remove account notifications in Start",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Microsoft 365/OneDrive sales prompts in the Start menu.",
+      "Name": "Start_AccountNotifications",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar notificaciones de cuenta en Inicio",
+          "Why": "Avisos de venta de Microsoft 365/OneDrive en el menú Inicio."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-15",
+      "Category": "Windows - Ads",
+      "Title": "Remove OneDrive ads in File Explorer",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "OneDrive/Microsoft 365 banners in File Explorer.",
+      "Name": "ShowSyncProviderNotifications",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar anuncios de OneDrive en el Explorador",
+          "Why": "Banners de OneDrive/Microsoft 365 en el Explorador de archivos."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-16",
+      "Category": "Windows - Ads",
+      "Title": "Enforce by policy: no tailored experiences with diagnostic data",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Even if it is off in Settings, the policy prevents it from being turned back on.",
+      "Name": "DisableTailoredExperiencesWithDiagnosticData",
+      "Value": 1,
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Fijar por directiva: sin experiencias personalizadas con datos de diagnóstico",
+          "Why": "Aunque esté apagado en Configuración, la directiva impide que se reactive."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-17",
+      "Category": "Windows - Ads",
+      "Title": "Turn off Microsoft \"consumer experiences\"",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Automatic installation of suggested apps.",
+      "Note": "Officially only honored on Enterprise/Education; on Pro the real effect comes from WIN-ADS-02 to 11.",
+      "Name": "DisableWindowsConsumerFeatures",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar \"experiencias del consumidor\" de Microsoft",
+          "Why": "Instalación automática de apps sugeridas.",
+          "Note": "Oficialmente solo se respeta en Enterprise/Education; en Pro el efecto real lo dan WIN-ADS-02 a 11."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ADS-18",
+      "Category": "Windows - Ads",
+      "Title": "Turn off Widgets (MSN news) by policy",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Even if the button is hidden, the Widgets engine (WebExperience) stays installed and can contact MSN.",
+      "Name": "AllowNewsAndInterests",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Widgets (noticias de MSN) por directiva",
+          "Why": "El botón está oculto pero el motor de Widgets (WebExperience) sigue instalado y puede contactar MSN."
+        }
+      }
+    },
+    {
+      "Id": "WIN-AI-01",
+      "Category": "Windows - AI and search",
+      "Title": "Prevent Recall from being enabled",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Recall takes periodic snapshots of everything you see on screen. Even though they are local, they are a high-value target for malware.",
+      "Name": "AllowRecallEnablement",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Impedir que Recall se habilite",
+          "Why": "Recall hace capturas periódicas de todo lo que ves en pantalla. Aunque son locales, es un objetivo de alto valor para malware."
+        }
+      }
+    },
+    {
+      "Id": "WIN-AI-02",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off saving Recall snapshots (computer)",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "See WIN-AI-01.",
+      "Name": "DisableAIDataAnalysis",
+      "Value": 1,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el guardado de instantáneas de Recall (equipo)",
+          "Why": "Ver WIN-AI-01."
+        }
+      }
+    },
+    {
+      "Id": "WIN-AI-03",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off saving Recall snapshots (user)",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "See WIN-AI-01.",
+      "Name": "DisableAIDataAnalysis",
+      "Value": 1,
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar el guardado de instantáneas de Recall (usuario)",
+          "Why": "Ver WIN-AI-01."
+        }
+      }
+    },
+    {
+      "Id": "WIN-AI-04",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off Click to Do",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Analyzes the screen content to offer AI actions.",
+      "Name": "DisableClickToDo",
+      "Value": 1,
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Click to Do",
+          "Why": "Analiza el contenido de la pantalla para ofrecer acciones de IA."
+        }
+      }
+    },
+    {
+      "Id": "WIN-AI-05",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off Windows Copilot (legacy policy)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Copilot sends what you type (and optionally the screen) to the cloud.",
+      "Note": "In recent versions Copilot is a separate app: uninstall it if you do not use it.",
+      "Name": "TurnOffWindowsCopilot",
+      "Value": 1,
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Windows Copilot (directiva heredada)",
+          "Why": "Copilot envía lo que escribes (y opcionalmente la pantalla) a la nube.",
+          "Note": "En versiones recientes Copilot es una app aparte: desinstálala si no la usas."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SRC-01",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off web/Bing search in the Start menu",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Everything you type in the Start search (file names, apps) is sent to Bing as you type.",
+      "Name": "DisableSearchBoxSuggestions",
+      "Value": 1,
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar búsqueda web/Bing en el menú Inicio",
+          "Why": "Todo lo que escribes en la búsqueda de Inicio (nombres de archivos, apps) se envía a Bing mientras escribes."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SRC-02",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off Bing in search (user)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Complements WIN-SRC-01.",
+      "Name": "BingSearchEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Bing en la búsqueda (usuario)",
+          "Why": "Complemento de WIN-SRC-01."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SRC-03",
+      "Category": "Windows - AI and search",
+      "Title": "Do not use the web in Windows search (policy)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Complements WIN-SRC-01.",
+      "Name": "ConnectedSearchUseWeb",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No usar la web en la búsqueda de Windows (directiva)",
+          "Why": "Complemento de WIN-SRC-01."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SRC-04",
+      "Category": "Windows - AI and search",
+      "Title": "Turn off Cortana",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Leftovers of Cortana in search.",
+      "Name": "AllowCortana",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar Cortana",
+          "Why": "Restos de Cortana en la búsqueda."
+        }
+      }
+    },
+    {
+      "Id": "WIN-SRC-05",
+      "Category": "Windows - AI and search",
+      "Title": "Remove \"search highlights\" (Bing content in the search box)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It comes enabled. It downloads Bing/MSN content continuously.",
+      "Name": "IsDynamicSearchBoxEnabled",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Quitar \"destacados de búsqueda\" (contenido de Bing en la caja de búsqueda)",
+          "Why": "Viene activo. Descarga contenido de Bing/MSN de forma continua."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-01",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Turn off activity history",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Record of opened apps, files and websites, which can be synced to your account.",
+      "Name": "EnableActivityFeed",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar historial de actividad",
+          "Why": "Registro de apps, archivos y webs abiertos, sincronizable a tu cuenta."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-02",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Do not publish user activities",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "See WIN-ACT-01.",
+      "Name": "PublishUserActivities",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No publicar actividades del usuario",
+          "Why": "Ver WIN-ACT-01."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-03",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Do not upload user activities to the cloud",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "See WIN-ACT-01.",
+      "Name": "UploadUserActivities",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No subir actividades del usuario a la nube",
+          "Why": "Ver WIN-ACT-01."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-04",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Turn off cloud clipboard (across devices)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "What you copy (passwords included) is uploaded to Microsoft servers.",
+      "Note": "The local clipboard history (Win+V) is still available.",
+      "Name": "AllowCrossDeviceClipboard",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar portapapeles en la nube (entre dispositivos)",
+          "Why": "Lo que copias (incluidas contraseñas) se sube a los servidores de Microsoft.",
+          "Note": "El historial local del portapapeles (Win+V) sigue disponible."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-05",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Do not sync messages to the cloud",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Cloud backup of SMS/messages.",
+      "Name": "AllowMessageSync",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Messaging",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "No sincronizar mensajes a la nube",
+          "Why": "Respaldo de SMS/mensajes en la nube."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-06",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Turn off online speech recognition",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Voice dictation is sent to the Microsoft cloud.",
+      "Name": "HasAccepted",
+      "Value": 0,
+      "Path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Desactivar reconocimiento de voz en línea",
+          "Why": "Los dictados de voz se envían a la nube de Microsoft."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-07",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Deny apps access to diagnostics of other apps",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "When it is \"Allow\", any app can read which other processes you run.",
+      "Name": "Value",
+      "Value": "Deny",
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics",
+      "ValueKind": "String",
+      "Translations": {
+        "es": {
+          "Title": "Denegar a las apps el acceso a diagnósticos de otras apps",
+          "Why": "Si está en \"Allow\", cualquier app puede leer qué otros procesos ejecutas."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-08",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Deny apps access to your name/picture/account",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Reg",
+      "Why": "It is \"Allow\" by default.",
+      "Note": "Some Store apps show your profile thanks to this.",
+      "Name": "Value",
+      "Value": "Deny",
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation",
+      "ValueKind": "String",
+      "Translations": {
+        "es": {
+          "Title": "Denegar a las apps el acceso a tu nombre/foto/cuenta",
+          "Why": "Está en \"Allow\" por defecto.",
+          "Note": "Algunas apps de la Store muestran tu perfil gracias a esto."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-09",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Deny apps access to contacts",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Reg",
+      "Why": "It is \"Allow\" by default.",
+      "Note": "The People app/new Outlook might ask for it again.",
+      "Name": "Value",
+      "Value": "Deny",
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\contacts",
+      "ValueKind": "String",
+      "Translations": {
+        "es": {
+          "Title": "Denegar a las apps el acceso a contactos",
+          "Why": "Está en \"Allow\" por defecto.",
+          "Note": "La app Contactos/Outlook nuevo podría pedirlo de nuevo."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-10",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Camera enabled globally for apps",
+      "Severity": "Medium",
+      "Level": "Manual",
+      "Type": "Reg",
+      "Why": "When it is \"Allow\": it is not telemetry, but it is a surveillance surface.",
+      "Note": "Review in Settings > Privacy > Camera which specific apps have access and remove the ones you do not use (it is not changed automatically because video call and streaming apps need it).",
+      "Name": "Value",
+      "Value": "Deny",
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\webcam",
+      "ValueKind": "String",
+      "Translations": {
+        "es": {
+          "Title": "Cámara habilitada globalmente para apps",
+          "Why": "Si está en \"Allow\": no es telemetría, pero sí superficie de espionaje.",
+          "Note": "Revisa en Configuración > Privacidad > Cámara qué apps concretas tienen acceso y quita las que no uses (no se cambia automáticamente porque las apps de videollamada y streaming lo necesitan)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-ACT-11",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Microphone enabled globally for apps",
+      "Severity": "Medium",
+      "Level": "Manual",
+      "Type": "Reg",
+      "Why": "When it is \"Allow\".",
+      "Note": "Review the per-app list in Settings > Privacy > Microphone.",
+      "Name": "Value",
+      "Value": "Deny",
+      "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone",
+      "ValueKind": "String",
+      "Translations": {
+        "es": {
+          "Title": "Micrófono habilitado globalmente para apps",
+          "Why": "Si está en \"Allow\".",
+          "Note": "Revisa en Configuración > Privacidad > Micrófono la lista por app."
+        }
+      }
+    },
+    {
+      "Id": "WIN-NET-01",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Delivery Optimization: no P2P",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Prevents your computer from exchanging update fragments with other computers (and the related metadata).",
+      "Note": "Updates are downloaded only from Microsoft (HTTP).",
+      "Name": "DODownloadMode",
+      "Value": 0,
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Optimización de distribución: sin P2P",
+          "Why": "Evita que tu equipo intercambie fragmentos de actualizaciones con otros equipos (y metadatos asociados).",
+          "Note": "Las actualizaciones se descargan solo de Microsoft (HTTP)."
+        }
+      }
+    },
+    {
+      "Id": "WIN-DEF-01",
+      "Category": "Windows - Activity and permissions",
+      "Title": "Microsoft Defender: automatic sample submission",
+      "Severity": "Medium",
+      "Level": "Manual",
+      "Type": "Manual",
+      "Why": "Defender can upload your suspicious files (documents included) to Microsoft.",
+      "Note": "Do NOT turn off cloud-delivered protection (it greatly reduces security). Only turn off \"Automatic sample submission\" in Windows Security > Virus & threat protection > Manage settings. Because of Tamper Protection it cannot be done by script.",
+      "Translations": {
+        "es": {
+          "Title": "Microsoft Defender: envío automático de muestras",
+          "Why": "Defender puede subir archivos sospechosos tuyos (incluidos documentos) a Microsoft.",
+          "Note": "NO desactives la protección en la nube (reduce mucho la seguridad). Solo apaga \"Envío automático de muestras\" en Seguridad de Windows > Protección antivirus > Administrar configuración. Por la Protección contra alteraciones no se puede hacer por script."
+        }
+      }
+    },
+    {
+      "Id": "OFF-01",
+      "Category": "Microsoft Office",
+      "Title": "Office: diagnostic data = None",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "By default Office sends \"Required\" telemetry and optional Word/Excel/PowerPoint usage telemetry.",
+      "Name": "SendTelemetry",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry",
+      "Value": 3,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: datos de diagnóstico = Ninguno",
+          "Why": "Office envía por defecto telemetría \"Requerida\" y opcional de uso de Word/Excel/PowerPoint."
+        }
+      }
+    },
+    {
+      "Id": "OFF-02",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off the telemetry agent",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Complements OFF-01.",
+      "Name": "DisableTelemetry",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry",
+      "Value": 1,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar el agente de telemetría",
+          "Why": "Complemento de OFF-01."
+        }
+      }
+    },
+    {
+      "Id": "OFF-03",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off the improvement program (CEIP)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Legacy usage collection.",
+      "Name": "QMEnable",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar el programa de mejora (CEIP)",
+          "Why": "Recolección de uso heredada."
+        }
+      }
+    },
+    {
+      "Id": "OFF-04",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off sending feedback",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "The feedback button can attach screenshots and the document.",
+      "Name": "Enabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\Feedback",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar envío de comentarios",
+          "Why": "El botón de comentarios puede adjuntar capturas y el documento."
+        }
+      }
+    },
+    {
+      "Id": "OFF-05",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off surveys",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Pop-up surveys linked to your usage.",
+      "Name": "SurveyEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\Feedback",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar encuestas",
+          "Why": "Encuestas emergentes ligadas a tu uso."
+        }
+      }
+    },
+    {
+      "Id": "OFF-06",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off OPTIONAL connected experiences",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Non-essential cloud services (LinkedIn suggestions, online templates, etc.).",
+      "Name": "ControllerConnectedServicesEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\Privacy",
+      "Value": 2,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar experiencias conectadas OPCIONALES",
+          "Why": "Servicios en la nube no esenciales (sugerencias de LinkedIn, plantillas en línea, etc.)."
+        }
+      }
+    },
+    {
+      "Id": "OFF-07",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off experiences that ANALYZE your content",
+      "Severity": "Medium",
+      "Level": "Aggressive",
+      "Type": "Reg",
+      "Why": "PowerPoint Designer, Editor, translation, etc. upload the document content to the cloud.",
+      "Note": "You will lose Designer, dictation, translator and the cloud Editor.",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\Privacy",
+      "Name": "UserContentDisabled",
+      "Value": 2,
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar experiencias que ANALIZAN tu contenido",
+          "Why": "Diseñador de PowerPoint, Editor, traducción, etc. suben el contenido del documento a la nube.",
+          "Note": "Perderás Diseñador, dictado, traductor y el Editor en la nube."
+        }
+      }
+    },
+    {
+      "Id": "OFF-08",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off experiences that DOWNLOAD online content",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Reg",
+      "Why": "Online images/templates/3D models.",
+      "Note": "You will lose online images and downloadable templates.",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\Privacy",
+      "Name": "DownloadContentDisabled",
+      "Value": 2,
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar experiencias que DESCARGAN contenido en línea",
+          "Why": "Imágenes/plantillas/modelos 3D en línea.",
+          "Note": "Perderás imágenes en línea y plantillas descargables."
+        }
+      }
+    },
+    {
+      "Id": "OFF-09",
+      "Category": "Microsoft Office",
+      "Title": "Office: do not upload Telemetry Dashboard data (OSM)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Upload of Office telemetry logs.",
+      "Name": "EnableUpload",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\OSM",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: no subir datos del Telemetry Dashboard (OSM)",
+          "Why": "Subida de registros de telemetría de Office."
+        }
+      }
+    },
+    {
+      "Id": "OFF-10",
+      "Category": "Microsoft Office",
+      "Title": "Office: do not record local telemetry (OSM)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Local log that feeds the upload.",
+      "Name": "EnableLogging",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun",
+      "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\OSM",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Office: no registrar telemetría local (OSM)",
+          "Why": "Registro local que alimenta la subida."
+        }
+      }
+    },
+    {
+      "Id": "OFF-11",
+      "Category": "Microsoft Office",
+      "Title": "Office: turn off \"Office Feature Updates\"",
+      "Severity": "Low",
+      "Level": "Aggressive",
+      "Type": "Task",
+      "Why": "Downloads Office feature/experiment configuration (flighting).",
+      "Note": "Office security updates keep arriving through ClickToRun.",
+      "Task": "\\Microsoft\\Office\\Office Feature Updates*",
+      "Translations": {
+        "es": {
+          "Title": "Office: desactivar \"Office Feature Updates\"",
+          "Why": "Descarga configuración de funciones/experimentos (flighting) de Office.",
+          "Note": "Las actualizaciones de seguridad de Office siguen llegando por ClickToRun."
+        }
+      }
+    },
+    {
+      "Id": "EDG-01",
+      "Category": "Browsers",
+      "Title": "Edge: no diagnostic data",
+      "Severity": "High",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Edge can send your browsing history as \"optional data\".",
+      "Note": "Edge will show \"Managed by your organization\": that is normal when policies are applied.",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Name": "DiagnosticData",
+      "Value": 0,
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: sin datos de diagnóstico",
+          "Why": "Edge puede enviar tu historial de navegación como \"datos opcionales\".",
+          "Note": "Edge mostrará \"Administrado por tu organización\": es normal al aplicar directivas."
+        }
+      }
+    },
+    {
+      "Id": "EDG-02",
+      "Category": "Browsers",
+      "Title": "Edge: do not use browsing to personalize ads",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sends history to personalize advertising and news.",
+      "Name": "PersonalizationReportingEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: no usar la navegación para personalizar anuncios",
+          "Why": "Envía historial para personalizar publicidad y noticias."
+        }
+      }
+    },
+    {
+      "Id": "EDG-03",
+      "Category": "Browsers",
+      "Title": "Edge: turn off the shopping assistant",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sends the URLs of the stores you visit to Microsoft.",
+      "Name": "EdgeShoppingAssistantEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: desactivar asistente de compras",
+          "Why": "Envía las URL de tiendas que visitas a Microsoft."
+        }
+      }
+    },
+    {
+      "Id": "EDG-04",
+      "Category": "Browsers",
+      "Title": "Edge: remove the sidebar / Copilot",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Copilot in Edge can read the page content.",
+      "Name": "HubsSidebarEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: quitar barra lateral / Copilot",
+          "Why": "Copilot en Edge puede leer el contenido de la página."
+        }
+      }
+    },
+    {
+      "Id": "EDG-05",
+      "Category": "Browsers",
+      "Title": "Edge: no startup boost",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Edge stays running (and connecting) even if you do not use it. It usually has AutoLaunch at sign-in.",
+      "Name": "StartupBoostEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: sin arranque acelerado",
+          "Why": "Edge queda ejecutándose (y conectando) aunque no lo uses. Suele tener AutoLaunch al iniciar sesión."
+        }
+      }
+    },
+    {
+      "Id": "EDG-06",
+      "Category": "Browsers",
+      "Title": "Edge: do not run in the background",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Same as the previous one.",
+      "Name": "BackgroundModeEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: no ejecutarse en segundo plano",
+          "Why": "Igual que el anterior."
+        }
+      }
+    },
+    {
+      "Id": "EDG-07",
+      "Category": "Browsers",
+      "Title": "Edge: turn off sending feedback",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It can attach screenshots and URLs.",
+      "Name": "UserFeedbackAllowed",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: desactivar envío de comentarios",
+          "Why": "Puede adjuntar capturas y URL."
+        }
+      }
+    },
+    {
+      "Id": "EDG-08",
+      "Category": "Browsers",
+      "Title": "Edge: no recommendations/promotions",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Promotional notifications inside the browser.",
+      "Name": "ShowRecommendationsEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: sin recomendaciones/promociones",
+          "Why": "Notificaciones promocionales dentro del navegador."
+        }
+      }
+    },
+    {
+      "Id": "EDG-09",
+      "Category": "Browsers",
+      "Title": "Edge: no Spotlight experiences",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Personalized Microsoft content.",
+      "Name": "SpotlightExperiencesAndRecommendationsEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Microsoft\\Edge",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Edge: sin experiencias Spotlight",
+          "Why": "Contenido personalizado de Microsoft."
+        }
+      }
+    },
+    {
+      "Id": "CHR-01",
+      "Category": "Browsers",
+      "Title": "Chrome: no usage statistics or crash reports",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sending of metrics and crashes to Google.",
+      "Name": "MetricsReportingEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: sin estadísticas de uso ni informes de fallos",
+          "Why": "Envío de métricas y crashes a Google."
+        }
+      }
+    },
+    {
+      "Id": "CHR-02",
+      "Category": "Browsers",
+      "Title": "Chrome: do not send visited URLs (\"make searches and browsing better\")",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sends the URLs you visit to Google.",
+      "Name": "UrlKeyedAnonymizedDataCollectionEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: no enviar las URL visitadas (\"mejorar búsquedas y navegación\")",
+          "Why": "Envía las URL que visitas a Google."
+        }
+      }
+    },
+    {
+      "Id": "CHR-03",
+      "Category": "Browsers",
+      "Title": "Chrome: do not run in the background",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Chrome usually has AutoLaunch at sign-in.",
+      "Name": "BackgroundModeEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: no ejecutarse en segundo plano",
+          "Why": "Chrome suele tener AutoLaunch al iniciar sesión."
+        }
+      }
+    },
+    {
+      "Id": "CHR-04",
+      "Category": "Browsers",
+      "Title": "Chrome: turn off sending feedback",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It can attach screenshots and system data.",
+      "Name": "UserFeedbackAllowed",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: desactivar envío de comentarios",
+          "Why": "Puede adjuntar capturas y datos del sistema."
+        }
+      }
+    },
+    {
+      "Id": "CHR-05",
+      "Category": "Browsers",
+      "Title": "Chrome: turn off \"ad topics\" (Privacy Sandbox)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Chrome infers your interests for advertisers.",
+      "Name": "PrivacySandboxAdTopicsEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: desactivar \"temas de anuncios\" (Privacy Sandbox)",
+          "Why": "Chrome infiere tus intereses para anunciantes."
+        }
+      }
+    },
+    {
+      "Id": "CHR-06",
+      "Category": "Browsers",
+      "Title": "Chrome: turn off site-suggested ads",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Privacy Sandbox.",
+      "Name": "PrivacySandboxSiteEnabledAdsEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: desactivar anuncios sugeridos por sitios",
+          "Why": "Privacy Sandbox."
+        }
+      }
+    },
+    {
+      "Id": "CHR-07",
+      "Category": "Browsers",
+      "Title": "Chrome: turn off ad measurement",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Privacy Sandbox.",
+      "Name": "PrivacySandboxAdMeasurementEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\Google\\Chrome",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Chrome: desactivar medición de anuncios",
+          "Why": "Privacy Sandbox."
+        }
+      }
+    },
+    {
+      "Id": "BRV-01",
+      "Category": "Browsers",
+      "Title": "Brave: no crash/usage reports",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Chromium reports to Brave.",
+      "Name": "MetricsReportingEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\BraveSoftware",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Brave: sin informes de fallos/uso",
+          "Why": "Informes de Chromium hacia Brave."
+        }
+      }
+    },
+    {
+      "Id": "BRV-02",
+      "Category": "Browsers",
+      "Title": "Brave: turn off P3A (product analytics)",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "\"Private\" analytics, but enabled by default.",
+      "Name": "BraveP3AEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\BraveSoftware",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Brave: desactivar P3A (analítica de producto)",
+          "Why": "Analítica \"privada\" pero activa por defecto."
+        }
+      }
+    },
+    {
+      "Id": "BRV-03",
+      "Category": "Browsers",
+      "Title": "Brave: turn off the daily usage ping",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Active user count ping.",
+      "Name": "BraveStatsPingEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\BraveSoftware",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Brave: desactivar ping diario de uso",
+          "Why": "Ping de recuento de usuarios activos."
+        }
+      }
+    },
+    {
+      "Id": "BRV-04",
+      "Category": "Browsers",
+      "Title": "Brave: turn off the Web Discovery Project",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Sends browsing data for the Brave Search index.",
+      "Name": "BraveWebDiscoveryEnabled",
+      "RequiresPath": "HKLM:\\SOFTWARE\\BraveSoftware",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Brave: desactivar Web Discovery Project",
+          "Why": "Envía datos de navegación para el índice de Brave Search."
+        }
+      }
+    },
+    {
+      "Id": "DEV-03",
+      "Category": "Development",
+      "Title": "DO_NOT_TRACK standard for command-line tools",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Env",
+      "Why": "Many CLIs (Astro, Prisma, Nuxt, Turborepo, etc.) honor it.",
+      "Variable": "DO_NOT_TRACK",
+      "Value": "1",
+      "Translations": {
+        "es": {
+          "Title": "Estándar DO_NOT_TRACK para herramientas de consola",
+          "Why": "Muchas CLIs (Astro, Prisma, Nuxt, Turborepo, etc.) lo respetan."
+        }
+      }
+    },
+    {
+      "Id": "DEV-10",
+      "Category": "Development",
+      "Title": "Visual Studio: turn off the improvement program (CEIP)",
+      "Severity": "Medium",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "Visual Studio/the installer send usage data.",
+      "Name": "OptIn",
+      "RequiresPath": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\VisualStudio",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\VisualStudio\\SQM",
+      "Value": 0,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Visual Studio: desactivar el programa de mejora (CEIP)",
+          "Why": "Visual Studio/instalador envían datos de uso."
+        }
+      }
+    },
+    {
+      "Id": "DEV-11",
+      "Category": "Development",
+      "Title": "Visual Studio: no feedback dialog",
+      "Severity": "Low",
+      "Level": "Recommended",
+      "Type": "Reg",
+      "Why": "It can attach screenshots and logs.",
+      "Name": "DisableFeedbackDialog",
+      "RequiresPath": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\VisualStudio",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\VisualStudio\\Feedback",
+      "Value": 1,
+      "ValueKind": "DWord",
+      "Translations": {
+        "es": {
+          "Title": "Visual Studio: sin diálogo de feedback",
+          "Why": "Puede adjuntar capturas y logs."
+        }
+      }
+    },
+    {
+      "Id": "DEV-12",
+      "Category": "Development",
+      "Title": "Development apps with telemetry set inside the app itself",
+      "Severity": "Medium",
+      "Level": "Manual",
+      "Type": "Manual",
+      "Why": "They have no system policy: Docker Desktop, PowerToys, GitHub Desktop, Postman, MongoDB Compass, Unity Hub, SourceTree, MySQL Workbench, BrowserStackLocal.",
+      "Note": "Docker: Settings > General > \"Send usage statistics\" OFF. PowerToys: General > Diagnostics & feedback OFF. GitHub Desktop: Options > Advanced > \"Help GitHub Desktop improve\" OFF. Postman: Settings > Data > turn off. MongoDB Compass: Settings > Privacy > \"Enable Usage Statistics\" and \"Crash Reports\" OFF. SourceTree: Tools > Options > General > uncheck \"Send usage data\".",
+      "Translations": {
+        "es": {
+          "Title": "Apps de desarrollo con telemetría configurable en la propia app",
+          "Why": "No tienen directiva de sistema: Docker Desktop, PowerToys, GitHub Desktop, Postman, MongoDB Compass, Unity Hub, SourceTree, MySQL Workbench, BrowserStackLocal.",
+          "Note": "Docker: Settings > General > \"Send usage statistics\" OFF. PowerToys: General > Diagnóstico y comentarios OFF. GitHub Desktop: Options > Advanced > \"Help GitHub Desktop improve\" OFF. Postman: Settings > Data > desactivar. MongoDB Compass: Settings > Privacy > \"Enable Usage Statistics\" y \"Crash Reports\" OFF. SourceTree: Tools > Options > General > desmarcar \"Send usage data\"."
+        }
+      }
+    },
+    {
+      "Id": "OEM-10",
+      "Category": "Manufacturer and third parties",
+      "Title": "Preinstalled promoted apps",
+      "Severity": "Low",
+      "Level": "Manual",
+      "Type": "Manual",
+      "Why": "Windows often ships promoted apps such as TikTok, Solitaire, Bing News/Weather/Search, Clipchamp, Feedback Hub, Get Help, Outlook (new), Teams, Dev Home or Xbox. Several have their own telemetry.",
+      "Note": "Uninstall the ones you do not use from Settings > Apps (it is not done in bulk by script so as not to remove something you use).",
+      "Translations": {
+        "es": {
+          "Title": "Apps promocionadas preinstaladas",
+          "Why": "Windows suele traer apps promocionadas como TikTok, Solitaire, Bing News/Weather/Search, Clipchamp, Feedback Hub, Get Help, Outlook (nuevo), Teams, Dev Home o Xbox. Varias tienen telemetría propia.",
+          "Note": "Desinstala las que no uses desde Configuración > Aplicaciones (no se hace en lote por script para no borrar algo que uses)."
+        }
+      }
+    }
+  ],
+  "Rules": [
+    {
+      "Id": "asus",
+      "Name": "ASUS",
+      "Detect": {
+        "Programs": "\\bASUS\\b|Armoury Crate|MyASUS|\\bROG\\b",
+        "Services": "^(ASUS|Asus|ArmouryCrate|ROG )",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\ASUS"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-01",
+          "Category": "Manufacturer and third parties",
+          "Title": "ASUS System Analysis (service)",
+          "Severity": "High",
+          "Level": "Aggressive",
+          "Type": "Service",
+          "Why": "Analyzes the system and usage for MyASUS/Armoury Crate and reports to ASUS. Also, ASUS services have had serious vulnerabilities (DriverHub/Armoury Crate CVEs in 2025).",
+          "Note": "Armoury Crate may show warnings. It does not affect fans or RGB.",
+          "StartType": "Disabled",
+          "Service": "ASUSSystemAnalysis",
+          "Translations": {
+            "es": {
+              "Title": "ASUS System Analysis (servicio)",
+              "Why": "Analiza el sistema y uso para MyASUS/Armoury Crate y reporta a ASUS. Además, los servicios de ASUS han tenido vulnerabilidades graves (CVE de DriverHub/Armoury Crate en 2025).",
+              "Note": "Armoury Crate puede mostrar avisos. No afecta a los ventiladores ni al RGB."
+            }
+          }
+        },
+        {
+          "Id": "OEM-02",
+          "Category": "Manufacturer and third parties",
+          "Title": "ASUS System Diagnosis (service)",
+          "Severity": "High",
+          "Level": "Aggressive",
+          "Type": "Service",
+          "Why": "Diagnostics that send results to ASUS.",
+          "Note": "You will lose MyASUS diagnostics.",
+          "StartType": "Disabled",
+          "Service": "ASUSSystemDiagnosis",
+          "Translations": {
+            "es": {
+              "Title": "ASUS System Diagnosis (servicio)",
+              "Why": "Diagnóstico con envío de resultados a ASUS.",
+              "Note": "Perderás el diagnóstico de MyASUS."
+            }
+          }
+        },
+        {
+          "Id": "OEM-03",
+          "Category": "Manufacturer and third parties",
+          "Title": "ASUS Optimization (service)",
+          "Severity": "Medium",
+          "Level": "Aggressive",
+          "Type": "Service",
+          "Why": "Collects usage for MyASUS \"optimizations\".",
+          "Note": "Check that the function keys/profiles still work; if not, revert it.",
+          "StartType": "Disabled",
+          "Service": "ASUSOptimization",
+          "Translations": {
+            "es": {
+              "Title": "ASUS Optimization (servicio)",
+              "Why": "Recoge uso para \"optimizaciones\" de MyASUS.",
+              "Note": "Revisa que las teclas de función/perfiles sigan funcionando; si no, reviértelo."
+            }
+          }
+        },
+        {
+          "Id": "OEM-04",
+          "Category": "Manufacturer and third parties",
+          "Title": "ROG Live Service",
+          "Severity": "Medium",
+          "Level": "Aggressive",
+          "Type": "Service",
+          "Why": "Online content, news and promotions from ROG/Armoury Crate.",
+          "Note": "Armoury Crate will not be able to show news or update online.",
+          "StartType": "Disabled",
+          "Service": "ROG Live Service",
+          "Translations": {
+            "es": {
+              "Title": "ROG Live Service",
+              "Why": "Contenido en línea, noticias y promociones de ROG/Armoury Crate.",
+              "Note": "Armoury Crate no podrá mostrar noticias ni actualizar en línea."
+            }
+          }
+        },
+        {
+          "Id": "OEM-05",
+          "Category": "Manufacturer and third parties",
+          "Title": "ASUS manufacturer software (Armoury Crate, MyASUS, DriverHub…)",
+          "Severity": "High",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "ASUS computers usually ship several of their own services and apps that start automatically. They are a source of third-party telemetry and ASUS services have had serious vulnerabilities.",
+          "Note": "Use only what you need. For fans/RGB you can keep Armoury Crate; uninstall DriverHub (drivers can be downloaded by hand from the website) and the apps you do not use. In Armoury Crate / MyASUS > Settings > Privacy turn off data collection.",
+          "Translations": {
+            "es": {
+              "Title": "Software del fabricante ASUS (Armoury Crate, MyASUS, DriverHub…)",
+              "Why": "Los equipos ASUS suelen traer varios servicios y apps propias en ejecución automática. Son una fuente de telemetría de terceros y los servicios de ASUS han tenido vulnerabilidades graves.",
+              "Note": "Usa solo lo que necesites. Para ventiladores/RGB puedes mantener Armoury Crate; desinstala DriverHub (los drivers se bajan a mano desde la web) y las apps que no uses. En Armoury Crate / MyASUS > Ajustes > Privacidad desactiva la recolección de datos."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "nvidia",
+      "Name": "NVIDIA",
+      "Detect": {
+        "Programs": "NVIDIA (App|GeForce|Graphics Driver|Control Panel)",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\NVIDIA Corporation"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-06",
+          "Category": "Manufacturer and third parties",
+          "Title": "NVIDIA App / GeForce Experience: data sharing",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "The NVIDIA app collects usage and game configuration data.",
+          "Note": "NVIDIA App > Settings > Privacy: turn off \"Share configuration and usage data\" and \"Crash reports\". Do not turn off NvContainerLocalSystem: the driver needs it.",
+          "Translations": {
+            "es": {
+              "Title": "NVIDIA App / GeForce Experience: compartir datos",
+              "Why": "La app de NVIDIA recopila datos de uso y de configuración de juegos.",
+              "Note": "NVIDIA App > Configuración > Privacidad: desactiva \"Compartir datos de configuración y uso\" y \"Informes de fallos\". No desactives NvContainerLocalSystem: lo necesita el driver."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "pcmanager",
+      "Name": "Microsoft PC Manager",
+      "Detect": {
+        "Programs": "Microsoft PC Manager",
+        "Services": "^PCManager"
+      },
+      "Controls": [
+        {
+          "Id": "OEM-07",
+          "Category": "Manufacturer and third parties",
+          "Title": "Microsoft PC Manager",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "\"PCManager Service Store\" service with automatic start; it collects system usage data.",
+          "Note": "If you do not use it, uninstall it from Settings > Apps.",
+          "Translations": {
+            "es": {
+              "Title": "Microsoft PC Manager",
+              "Why": "Servicio \"PCManager Service Store\" en ejecución automática; recopila datos de uso del sistema.",
+              "Note": "Si no lo usas, desinstálalo desde Configuración > Aplicaciones."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "adobe",
+      "Name": "Adobe",
+      "Detect": {
+        "Programs": "^Adobe (Acrobat|Photoshop|Illustrator|Creative Cloud|Premiere|After Effects|Lightroom|InDesign)",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Adobe"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-08",
+          "Category": "Manufacturer and third parties",
+          "Title": "Adobe (Acrobat, Photoshop, Illustrator)",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Acrobat and Creative Cloud send product usage data; Acrobat includes AI features that upload documents.",
+          "Note": "Acrobat: Edit > Preferences > Usage Information: uncheck. Adobe ID: account.adobe.com > Privacy: turn off \"Usage information\" and \"Content analysis\". Remove \"Adobe Acrobat Synchronizer\" from startup.",
+          "Translations": {
+            "es": {
+              "Title": "Adobe (Acrobat, Photoshop, Illustrator)",
+              "Why": "Acrobat y Creative Cloud envían datos de uso de producto; Acrobat incluye funciones de IA que suben documentos.",
+              "Note": "Acrobat: Editar > Preferencias > Información de uso: desmarcar. Adobe ID: account.adobe.com > Privacidad: desactivar \"Información de uso\" y \"Análisis de contenido\". Quita \"Adobe Acrobat Synchronizer\" del inicio."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "apps-comunicacion-juegos",
+      "Name": "Apps de comunicación, juegos y vídeo",
+      "Detect": {
+        "Programs": "Discord|\\bZoom\\b|Microsoft Teams|Skype|\\bSlack\\b|^Steam\\b|Epic Games|EA app|Ubisoft Connect|Battle\\.net|GOG GALAXY|CapCut|TikTok|Telegram|WhatsApp"
+      },
+      "Controls": [
+        {
+          "Id": "OEM-09",
+          "Category": "Manufacturer and third parties",
+          "Title": "Communication, gaming and video apps",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Chat, video call, game store and video editing apps collect usage analytics and many start with Windows. The ByteDance ones (TikTok, CapCut) are especially intrusive.",
+          "Note": "Check the privacy section of each app and turn off sending usage data (Discord, Zoom, Teams, Skype, Slack…). Remove game stores (Steam, Epic, EA app, Ubisoft Connect, Battle.net, GOG Galaxy) from startup if you do not need them at boot.",
+          "Translations": {
+            "es": {
+              "Title": "Apps de comunicación, juegos y vídeo",
+              "Why": "Las apps de chat, videollamadas, tiendas de juegos y edición de vídeo recopilan analítica de uso y muchas arrancan con Windows. Las de ByteDance (TikTok, CapCut) son especialmente intrusivas.",
+              "Note": "Revisa en cada app su apartado de privacidad y desactiva el envío de datos de uso (Discord, Zoom, Teams, Skype, Slack…). Quita del inicio las tiendas de juegos (Steam, Epic, EA app, Ubisoft Connect, Battle.net, GOG Galaxy) si no las necesitas al arrancar."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "dell",
+      "Name": "Dell",
+      "Detect": {
+        "Programs": "^Dell |SupportAssist",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Dell"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-11",
+          "Category": "Manufacturer and third parties",
+          "Title": "Dell manufacturer software (SupportAssist, Dell Optimizer…)",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Dell support apps send computer and usage information to the manufacturer.",
+          "Note": "In SupportAssist / Dell Optimizer > Settings turn off sending usage data. Uninstall the utilities you do not use.",
+          "Translations": {
+            "es": {
+              "Title": "Software del fabricante Dell (SupportAssist, Dell Optimizer…)",
+              "Why": "Las apps de soporte de Dell envían información del equipo y de uso al fabricante.",
+              "Note": "En SupportAssist / Dell Optimizer > Configuración desactiva el envío de datos de uso. Desinstala las utilidades que no uses."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "hp",
+      "Name": "HP",
+      "Detect": {
+        "Programs": "^HP |HP Support Assistant|HP Analytics|HP Insights",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\HP"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-12",
+          "Category": "Manufacturer and third parties",
+          "Title": "HP manufacturer software (Support Assistant, HP Analytics…)",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "HP installs analytics and support services that collect computer and usage data.",
+          "Note": "Uninstall the HP analytics components if you do not need them and turn off data sending in HP Support Assistant.",
+          "Translations": {
+            "es": {
+              "Title": "Software del fabricante HP (Support Assistant, HP Analytics…)",
+              "Why": "HP instala servicios de análisis y asistencia que recopilan datos del equipo y de uso.",
+              "Note": "Desinstala los componentes de análisis de HP si no los necesitas y desactiva el envío de datos en HP Support Assistant."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "lenovo",
+      "Name": "Lenovo",
+      "Detect": {
+        "Programs": "Lenovo",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Lenovo"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-13",
+          "Category": "Manufacturer and third parties",
+          "Title": "Lenovo manufacturer software (Vantage, Lenovo Now…)",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Lenovo Vantage and its services collect usage and computer data.",
+          "Note": "In Lenovo Vantage > Settings > Privacy turn off usage statistics and offers. Uninstall what you do not use.",
+          "Translations": {
+            "es": {
+              "Title": "Software del fabricante Lenovo (Vantage, Lenovo Now…)",
+              "Why": "Lenovo Vantage y sus servicios recopilan datos de uso y del equipo.",
+              "Note": "En Lenovo Vantage > Configuración > Privacidad desactiva las estadísticas de uso y las ofertas. Desinstala lo que no uses."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "msi",
+      "Name": "MSI",
+      "Detect": {
+        "Programs": "MSI Center|Dragon Center|\\bMSI\\b",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\MSI"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-14",
+          "Category": "Manufacturer and third parties",
+          "Title": "MSI manufacturer software (MSI Center, Dragon Center…)",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "MSI utilities collect computer and usage information.",
+          "Note": "In MSI Center > Settings turn off sending usage data. Install only the modules you need.",
+          "Translations": {
+            "es": {
+              "Title": "Software del fabricante MSI (MSI Center, Dragon Center…)",
+              "Why": "Las utilidades de MSI recopilan información del equipo y de uso.",
+              "Note": "En MSI Center > Ajustes desactiva el envío de datos de uso. Instala solo los módulos que necesites."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "acer",
+      "Name": "Acer",
+      "Detect": {
+        "Programs": "^Acer |Acer Care Center|Acer Jumpstart",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Acer"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-15",
+          "Category": "Manufacturer and third parties",
+          "Title": "Acer manufacturer software (Care Center, Acer Jumpstart…)",
+          "Severity": "Low",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Acer preinstalls utilities and services that collect usage data and show offers.",
+          "Note": "Uninstall the Acer utilities you do not use and turn off data sending in Acer Care Center.",
+          "Translations": {
+            "es": {
+              "Title": "Software del fabricante Acer (Care Center, Acer Jumpstart…)",
+              "Why": "Acer preinstala utilidades y servicios que recopilan datos de uso y muestran ofertas.",
+              "Note": "Desinstala las utilidades de Acer que no uses y desactiva el envío de datos en Acer Care Center."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "amd",
+      "Name": "AMD Software",
+      "Detect": {
+        "Programs": "AMD Software|Radeon",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\AMD"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-16",
+          "Category": "Manufacturer and third parties",
+          "Title": "AMD Software (Adrenalin)",
+          "Severity": "Low",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "AMD graphics software can send usage and crash data.",
+          "Note": "AMD Software > Settings > Preferences: turn off the experience improvement program and crash reports.",
+          "Translations": {
+            "es": {
+              "Title": "AMD Software (Adrenalin)",
+              "Why": "El software de gráficos de AMD puede enviar datos de uso y de fallos.",
+              "Note": "AMD Software > Configuración > Preferencias: desactiva el programa de mejora de la experiencia y los informes de fallos."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "razer",
+      "Name": "Razer",
+      "Detect": {
+        "Programs": "Razer",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Razer"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-17",
+          "Category": "Manufacturer and third parties",
+          "Title": "Razer peripherals (Synapse)",
+          "Severity": "Low",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Razer Synapse requires an account and sends usage and device data.",
+          "Note": "In Synapse > Settings turn off sending usage data. If you only need one profile, save it on the device and remove Synapse from startup.",
+          "Translations": {
+            "es": {
+              "Title": "Periféricos Razer (Synapse)",
+              "Why": "Razer Synapse requiere cuenta y envía datos de uso y de los dispositivos.",
+              "Note": "En Synapse > Ajustes desactiva el envío de datos de uso. Si solo necesitas un perfil, guárdalo en el dispositivo y cierra Synapse del inicio."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "logitech",
+      "Name": "Logitech",
+      "Detect": {
+        "Programs": "Logitech|LGHUB|Logi Options",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Logitech"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-18",
+          "Category": "Manufacturer and third parties",
+          "Title": "Logitech peripherals (G HUB, Options+)",
+          "Severity": "Low",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Logitech apps send usage analytics by default.",
+          "Note": "In G HUB / Options+ > Settings turn off «Share usage data» and remove them from startup if you do not need them.",
+          "Translations": {
+            "es": {
+              "Title": "Periféricos Logitech (G HUB, Options+)",
+              "Why": "Las apps de Logitech envían analítica de uso por defecto.",
+              "Note": "En G HUB / Options+ > Ajustes desactiva «Compartir datos de uso» y quítalas del inicio si no las necesitas."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "corsair",
+      "Name": "Corsair",
+      "Detect": {
+        "Programs": "Corsair|iCUE",
+        "Paths": [
+          "HKLM:\\SOFTWARE\\Corsair"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "OEM-19",
+          "Category": "Manufacturer and third parties",
+          "Title": "Corsair peripherals (iCUE)",
+          "Severity": "Low",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "iCUE can send usage and device data.",
+          "Note": "In iCUE > Settings turn off sending usage data; save the profiles on the device if you do not need iCUE open.",
+          "Translations": {
+            "es": {
+              "Title": "Periféricos Corsair (iCUE)",
+              "Why": "iCUE puede enviar datos de uso y de los dispositivos.",
+              "Note": "En iCUE > Ajustes desactiva el envío de datos de uso; guarda los perfiles en el dispositivo si no necesitas iCUE abierto."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "opera",
+      "Name": "Opera",
+      "Detect": {
+        "Programs": "^Opera\\b"
+      },
+      "Controls": [
+        {
+          "Id": "OPR-01",
+          "Category": "Browsers",
+          "Title": "Opera GX: telemetry and background assistant",
+          "Severity": "Medium",
+          "Level": "Manual",
+          "Type": "Manual",
+          "Why": "Opera GX does not support policies. It has a \"Browser Assistant\" and two auto-update tasks at startup; it collects usage statistics by default.",
+          "Note": "In opera://settings/privacy turn off \"Send usage reports\" and \"crash reports\". Remove \"Opera GX Browser Assistant\" from startup (Task Manager > Startup). If you do not use it, uninstall it.",
+          "Translations": {
+            "es": {
+              "Title": "Opera GX: telemetría y asistente en segundo plano",
+              "Why": "Opera GX no admite directivas. Tiene \"Browser Assistant\" y dos tareas de autoactualización en el inicio; recoge estadísticas de uso por defecto.",
+              "Note": "En opera://settings/privacy desactiva \"Enviar informes de uso\" e \"informes de fallos\". Quita \"Opera GX Browser Assistant\" del inicio (Administrador de tareas > Inicio). Si no lo usas, desinstálalo."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "dotnet",
+      "Name": ".NET SDK",
+      "Detect": {
+        "Programs": "\\.NET SDK",
+        "Paths": [
+          "%ProgramFiles%\\dotnet\\sdk"
+        ],
+        "Commands": [
+          "dotnet"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "DEV-01",
+          "Category": "Development",
+          "Title": ".NET SDK: turn off CLI telemetry",
+          "Severity": "Medium",
+          "Level": "Recommended",
+          "Type": "Env",
+          "Why": "If you use the .NET SDK, every \"dotnet\" command sends telemetry by default.",
+          "Variable": "DOTNET_CLI_TELEMETRY_OPTOUT",
+          "Value": "1",
+          "Translations": {
+            "es": {
+              "Title": ".NET SDK: desactivar telemetría del CLI",
+              "Why": "Si usas el SDK de .NET, cada comando \"dotnet\" envía telemetría por defecto."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "pwsh",
+      "Name": "PowerShell 7",
+      "Detect": {
+        "Programs": "^PowerShell 7",
+        "Paths": [
+          "%ProgramFiles%\\PowerShell\\7"
+        ],
+        "Commands": [
+          "pwsh"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "DEV-02",
+          "Category": "Development",
+          "Title": "PowerShell 7: turn off telemetry",
+          "Severity": "Low",
+          "Level": "Recommended",
+          "Type": "Env",
+          "Why": "pwsh sends startup data by default.",
+          "Variable": "POWERSHELL_TELEMETRY_OPTOUT",
+          "Value": "1",
+          "Translations": {
+            "es": {
+              "Title": "PowerShell 7: desactivar telemetría",
+              "Why": "pwsh envía datos de inicio por defecto."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "nodejs",
+      "Name": "Node.js",
+      "Detect": {
+        "Programs": "^Node\\.js",
+        "Commands": [
+          "node"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "DEV-04",
+          "Category": "Development",
+          "Title": "Next.js: turn off telemetry",
+          "Severity": "Low",
+          "Level": "Recommended",
+          "Type": "Env",
+          "Why": "If you use Node.js, Next.js sends telemetry by default.",
+          "Variable": "NEXT_TELEMETRY_DISABLED",
+          "Value": "1",
+          "Translations": {
+            "es": {
+              "Title": "Next.js: desactivar telemetría",
+              "Why": "Si usas Node.js, Next.js envía telemetría por defecto."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "claude-code",
+      "Name": "Claude Code",
+      "Detect": {
+        "Paths": [
+          "%USERPROFILE%\\.claude"
+        ],
+        "Commands": [
+          "claude"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "DEV-05",
+          "Category": "Development",
+          "Title": "Claude Code: turn off operational telemetry",
+          "Severity": "Medium",
+          "Level": "Recommended",
+          "Type": "Env",
+          "Why": "Turns off Claude Code usage metrics.",
+          "Variable": "DISABLE_TELEMETRY",
+          "Value": "1",
+          "Translations": {
+            "es": {
+              "Title": "Claude Code: desactivar telemetría operativa",
+              "Why": "Desactiva las métricas de uso de Claude Code."
+            }
+          }
+        },
+        {
+          "Id": "DEV-06",
+          "Category": "Development",
+          "Title": "Claude Code: turn off error reporting",
+          "Severity": "Low",
+          "Level": "Recommended",
+          "Type": "Env",
+          "Why": "Turns off sending errors (Sentry).",
+          "Variable": "DISABLE_ERROR_REPORTING",
+          "Value": "1",
+          "Translations": {
+            "es": {
+              "Title": "Claude Code: desactivar informes de errores",
+              "Why": "Desactiva el envío de errores (Sentry)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "vscode",
+      "Name": "Visual Studio Code",
+      "Detect": {
+        "Programs": "^Microsoft Visual Studio Code",
+        "Paths": [
+          "%APPDATA%\\Code"
+        ],
+        "Commands": [
+          "code"
+        ]
+      },
+      "Controls": [
+        {
+          "Id": "DEV-07",
+          "Category": "Development",
+          "Title": "VS Code: telemetry turned off",
+          "Severity": "Medium",
+          "Level": "Recommended",
+          "Type": "Text",
+          "Why": "If it is not configured, VS Code sends usage, errors and crashes by default.",
+          "Key": "telemetry.telemetryLevel",
+          "Value": "\"off\"",
+          "File": "%APPDATA%\\Code\\User\\settings.json",
+          "Translations": {
+            "es": {
+              "Title": "VS Code: telemetría desactivada",
+              "Why": "Si no está configurado, VS Code envía uso, errores y fallos por defecto."
+            }
+          }
+        },
+        {
+          "Id": "DEV-08",
+          "Category": "Development",
+          "Title": "VS Code: no feedback mechanisms",
+          "Severity": "Low",
+          "Level": "Recommended",
+          "Type": "Text",
+          "Why": "Embedded surveys and feedback.",
+          "Key": "telemetry.feedback.enabled",
+          "Value": "false",
+          "File": "%APPDATA%\\Code\\User\\settings.json",
+          "Translations": {
+            "es": {
+              "Title": "VS Code: sin mecanismos de feedback",
+              "Why": "Encuestas y feedback embebidos."
+            }
+          }
+        },
+        {
+          "Id": "DEV-09",
+          "Category": "Development",
+          "Title": "VS Code: no A/B experiments",
+          "Severity": "Low",
+          "Level": "Recommended",
+          "Type": "Text",
+          "Why": "Downloads and reports product experiments.",
+          "Key": "workbench.enableExperiments",
+          "Value": "false",
+          "File": "%APPDATA%\\Code\\User\\settings.json",
+          "Translations": {
+            "es": {
+              "Title": "VS Code: sin experimentos A/B",
+              "Why": "Descarga y reporta experimentos de producto."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Category names of catalog.json (the texts of each control are in catalog.json › Translations).",
+  "Windows - Telemetry": "Windows - Telemetría",
+  "Windows - Tasks": "Windows - Tareas",
+  "Windows - Ads": "Windows - Publicidad",
+  "Windows - AI and search": "Windows - IA y búsqueda",
+  "Windows - Activity and permissions": "Windows - Actividad y permisos",
+  "Microsoft Office": "Microsoft Office",
+  "Browsers": "Navegadores",
+  "Development": "Desarrollo",
+  "Manufacturer and third parties": "Fabricante y terceros"
+}

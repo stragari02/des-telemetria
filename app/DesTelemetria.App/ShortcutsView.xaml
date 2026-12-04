@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.ShortcutsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <InfoBar x:Name="InfoResult" IsClosable="True" />
+
+        <Grid Grid.Row="1" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{local:Tr Text='Shortcuts and paths'}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                           Text="{local:Tr Text='Shortcuts and links that point to something that no longer exists, useless folders in the PATH and uninstalled programs still in the Windows list. Everything that is fixed can be undone.'}" />
+            </StackPanel>
+            <Button x:Name="BtnAnalyze" Grid.Column="1" Click="Analyze_Click" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" /><TextBlock Text="{local:Tr Text='Analyze'}" /></StackPanel>
+            </Button>
+        </Grid>
+
+        <SelectorBar x:Name="Sections" Grid.Row="2" SelectionChanged="Sections_SelectionChanged">
+            <SelectorBarItem x:Name="SecLnk" Tag="lnk" IsSelected="True" />
+            <SelectorBarItem x:Name="SecLinks" Tag="links" />
+            <SelectorBarItem x:Name="SecPath" Tag="path" Text="PATH" />
+            <SelectorBarItem x:Name="SecOrphans" Tag="orphans" />
+        </SelectorBar>
+
+        <ScrollViewer Grid.Row="3">
+            <StackPanel x:Name="ListPanel" Spacing="6" Padding="0,0,12,0" />
+        </ScrollViewer>
+
+        <Grid Grid.Row="4" Padding="16,12" ColumnSpacing="12" CornerRadius="3"
+              Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{StaticResource HudStrokeBrush}" BorderThickness="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Spacing="4">
+                <TextBlock x:Name="TxtTotal" Text="{local:Tr Text='Analyzing…'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock x:Name="TxtProgress" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <ProgressBar x:Name="Bar" IsIndeterminate="True" Visibility="Collapsed" />
+            </StackPanel>
+            <Button x:Name="BtnFix" Grid.Column="1" Click="Fix_Click" Style="{StaticResource AccentButtonStyle}" IsEnabled="False" Padding="20,8">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF0AD;" FontSize="15" /><TextBlock x:Name="TxtBtnFix" Text="{local:Tr Text='Fix marked'}" FontWeight="SemiBold" /></StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>

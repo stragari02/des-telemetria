@@ -1,0 +1,13 @@
+{
+  "Camera": "Cámara",
+  "Microphone": "Micrófono",
+  "Location": "Ubicación",
+  "Screen capture": "Captura de pantalla",
+  "Privacy in use": "Privacidad en uso",
+  "Windows privacy permission.": "Permiso de privacidad de Windows.",
+  "never": "nunca",
+  "a moment ago": "hace un momento",
+  "{0} min ago": "hace {0} min",
+  "{0} h ago": "hace {0} h",
+  "{0} d ago": "hace {0} d"
+}

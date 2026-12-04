@@ -1,0 +1,23 @@
+{
+  "Signed: {0}": "Firmado: {0}",
+  "Signed (Windows catalog)": "Firmado (catálogo de Windows)",
+  "Unsigned": "Sin firma",
+  "Expired signature: {0}": "Firma caducada: {0}",
+  "Signature with an untrusted root": "Firma de raíz no confiable",
+  "INVALID signature (file tampered)": "Firma NO VÁLIDA (archivo alterado)",
+  "File not accessible": "Archivo no accesible",
+  "Invalid signature (0x{0:X8})": "Firma no válida (0x{0:X8})",
+  "Windows kernel process": "Proceso del núcleo de Windows",
+  "Untrusted": "No confiable",
+  "Low": "Baja",
+  "Medium": "Media",
+  "High (elevated)": "Alta (elevado)",
+  "System": "Sistema",
+  "Protected process": "Proceso protegido",
+  "Windows does not allow reading the memory of this process (protected).": "Windows no permite leer la memoria de este proceso (protegido).",
+  "Access denied: open the app as administrator.": "Acceso denegado: abre la app como administrador.",
+  "Could not open the process.": "No se pudo abrir el proceso.",
+  "Could not list the modules (protected or terminating process).": "No se pudieron enumerar los módulos (proceso protegido o terminando).",
+  "Access denied (protected process or requires administrator).": "Acceso denegado (proceso protegido o requiere administrador).",
+  "TerminateProcess failed (error {0}).": "TerminateProcess falló (error {0})."
+}
