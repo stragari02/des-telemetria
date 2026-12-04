@@ -1,0 +1,22 @@
+{
+  "Shortcuts and paths": "Accesos y rutas",
+  "Desktop": "Escritorio",
+  "Public desktop": "Escritorio público",
+  "Start menu": "Menú Inicio",
+  "Start menu (all users)": "Menú Inicio (todos)",
+  "Startup": "Inicio automático",
+  "Startup (all users)": "Inicio automático (todos)",
+  "Taskbar": "Barra de tareas",
+  "Recent": "Recientes",
+  "Links: {0:N0} folders checked · {1}": "Enlaces: {0:N0} carpetas revisadas · {1}",
+  "Empty entry": "Entrada vacía",
+  "Duplicate (already appears earlier in the PATH)": "Duplicada (ya aparece antes en el PATH)",
+  "The folder does not exist": "La carpeta no existe",
+  "The {0} PATH has changed since the analysis; analyze again.": "El PATH de {0} ha cambiado desde el análisis; vuelve a analizar.",
+  "Could not open the PATH key (requires administrator)": "No se pudo abrir la clave del PATH (requiere administrador)",
+  "Could not open the PATH key": "No se pudo abrir la clave del PATH",
+  "user": "usuario",
+  "system": "sistema",
+  "The install folder does not exist: {0}": "La carpeta de instalación no existe: {0}",
+  "The uninstaller does not exist: {0}": "El desinstalador no existe: {0}"
+}

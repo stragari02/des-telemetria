@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.EventsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="8">
+            <InfoBar x:Name="InfoAccess" Severity="Warning" IsClosable="True" />
+            <InfoBar x:Name="InfoDisabled" Severity="Informational" IsClosable="True" />
+            <ProgressBar x:Name="Bar" IsIndeterminate="True" Visibility="Collapsed" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="{local:Tr Text='Security events'}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Name="TxtSubtitle" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Text="{local:Tr Text='Timeline of what changed in the system: cleared logs, accounts, services, tasks, Defender and remote access.'}" />
+            </StackPanel>
+            <AutoSuggestBox x:Name="Search" Grid.Column="1" Width="220" PlaceholderText="{local:Tr Text='Search…'}" QueryIcon="Find" VerticalAlignment="Center" TextChanged="Search_TextChanged" />
+            <ComboBox x:Name="CmbDays" Grid.Column="2" Width="150" SelectedIndex="1" VerticalAlignment="Center" SelectionChanged="CmbDays_SelectionChanged">
+                <ComboBoxItem Content="{local:Tr Text='Last 24 hours'}" />
+                <ComboBoxItem Content="{local:Tr Text='Last 7 days'}" />
+                <ComboBoxItem Content="{local:Tr Text='Last 30 days'}" />
+            </ComboBox>
+            <ComboBox x:Name="CmbSeverity" Grid.Column="3" Width="170" SelectedIndex="0" VerticalAlignment="Center" SelectionChanged="CmbSeverity_SelectionChanged">
+                <ComboBoxItem Content="{local:Tr Text='All severities'}" />
+                <ComboBoxItem Content="{local:Tr Text='Critical and high'}" />
+                <ComboBoxItem Content="{local:Tr Text='Critical only'}" />
+            </ComboBox>
+            <Button Grid.Column="4" VerticalAlignment="Center" Click="Reload_Click"
+                    AutomationProperties.Name="{local:Tr Text='Read again'}" ToolTipService.ToolTip="{local:Tr Text='Read again'}">
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" />
+            </Button>
+            <!-- Enabled only when the scheduled tasks log is turned off -->
+            <Button x:Name="BtnTasksLog" Grid.Column="5" VerticalAlignment="Center" Click="TasksLog_Click"
+                    Style="{StaticResource AccentButtonStyle}" IsEnabled="False">
+                <FontIcon x:Name="TasksLogIcon" FontFamily="{StaticResource FaSolid}" Glyph="&#xF274;" FontSize="14" />
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumCritical" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" /><TextBlock Text="{local:Tr Text='Critical events'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumHigh" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" /><TextBlock Text="{local:Tr Text='High events'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumMedium" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="{local:Tr Text='Medium (changes to review)'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumFailed" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="{local:Tr Text='Failed sign-ins'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+        </Grid>
+
+        <ListView x:Name="EventList" Grid.Row="3" ItemsSource="{x:Bind Events}" SelectionMode="None">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:EventItem">
+                    <Grid Padding="2,8" ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Top">
+                            <TextBlock Text="{x:Bind DateText}" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Text="{x:Bind AgoText}" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <Border Grid.Column="1" Padding="6,2" CornerRadius="3" VerticalAlignment="Top" Background="{x:Bind SeverityBackground}">
+                            <TextBlock Text="{x:Bind SeverityText}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{x:Bind SeverityColor}" />
+                        </Border>
+                        <StackPanel Grid.Column="2" Spacing="2">
+                            <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" FontSize="12" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind SourceText}" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</UserControl>

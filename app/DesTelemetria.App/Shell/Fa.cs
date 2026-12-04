@@ -6,90 +6,91 @@ using Microsoft.UI.Xaml.Media;
 namespace DesTelemetria;
 
 /// <summary>
-/// Iconos Font Awesome Free 7.3.1 (Assets/FontAwesome). Los códigos están verificados en metadata/icons.json
-/// de la distribución oficial. Los botones con nombre largo muestran solo el icono: el nombre va en la
-/// descripción emergente y en el nombre accesible (lo lee el Narrador).
+/// Font Awesome Free 7.3.1 icons (Assets/FontAwesome). The codes are verified in metadata/icons.json of the
+/// official distribution. Buttons with a long name show only the icon: the name goes in the tooltip and in
+/// the accessible name (read by Narrator).
 /// </summary>
 internal static class Fa
 {
-    // ---- sólidos (fa-solid-900)
+    // ---- solid (fa-solid-900)
     public const string Admin = "";            // user-shield
-    public const string Bloquear = "";         // ban
-    public const string Buscar = "";           // magnifying-glass
-    public const string Calendario = "";       // calendar-check
-    public const string Caja = "";             // box-archive
-    public const string Candado = "";          // lock
-    public const string CandadoAbierto = "";   // lock-open
+    public const string Block = "";            // ban
+    public const string Search = "";           // magnifying-glass
+    public const string Calendar = "";         // calendar-check
+    public const string Box = "";              // box-archive
+    public const string Lock = "";             // lock
+    public const string LockOpen = "";         // lock-open
     public const string Check = "";            // circle-check
-    public const string Detener = "";          // circle-stop
-    public const string Exportar = "";         // file-export
-    public const string Imagenes = "";         // images
-    public const string ArchivoMas = "";       // file-circle-plus
-    public const string InterruptorOff = "";   // toggle-off
+    public const string Stop = "";             // circle-stop
+    public const string Export = "";           // file-export
+    public const string Images = "";           // images
+    public const string FilePlus = "";         // file-circle-plus
+    public const string ToggleOff = "";        // toggle-off
     public const string Radar = "";            // satellite-dish
-    public const string Carpeta = "";          // folder
-    public const string CarpetaAbierta = "";   // folder-open
-    public const string CarpetaMas = "";       // folder-plus
-    public const string Cerrar = "";           // xmark
-    public const string Copiar = "";           // copy
-    public const string Descargar = "";        // cloud-arrow-down
-    public const string Deshacer = "";         // rotate-left
-    public const string Disco = "";            // hard-drive
-    public const string Escoba = "";           // broom
-    public const string Escudo = "";           // shield-halved
-    public const string Externo = "";          // up-right-from-square
-    public const string Globo = "";            // globe
-    public const string Goma = "";             // eraser
-    public const string Guardar = "";          // floppy-disk
-    public const string Historial = "";        // clock-rotate-left
-    public const string Imagen = "";           // image
-    public const string Interruptor = "";      // toggle-on
-    public const string Lista = "";            // clipboard-list
-    public const string ListaCheck = "";       // list-check
-    public const string Llave = "";            // wrench
-    public const string Mas = "+";              // plus
-    public const string Papelera = "";         // trash-can
-    public const string Paleta = "";           // palette
-    public const string Privacidad = "";       // eye-slash
-    public const string Cuadricula = "";       // table-cells
-    public const string Recargar = "";         // arrows-rotate
-    public const string Reparar = "";          // screwdriver-wrench
-    public const string Varita = "";           // wand-magic-sparkles
-    public const string Ventana = "";          // window-restore
-    // ---- marcas (fa-brands-400)
+    public const string Folder = "";           // folder
+    public const string FolderOpen = "";       // folder-open
+    public const string FolderPlus = "";       // folder-plus
+    public const string Close = "";            // xmark
+    public const string Copy = "";             // copy
+    public const string Download = "";         // cloud-arrow-down
+    public const string Undo = "";             // rotate-left
+    public const string Disk = "";             // hard-drive
+    public const string Broom = "";            // broom
+    public const string Shield = "";           // shield-halved
+    public const string External = "";         // up-right-from-square
+    public const string Globe = "";            // globe
+    public const string Eraser = "";           // eraser
+    public const string Save = "";             // floppy-disk
+    public const string History = "";          // clock-rotate-left
+    public const string Image = "";            // image
+    public const string Toggle = "";           // toggle-on
+    public const string List = "";             // clipboard-list
+    public const string ListCheck = "";        // list-check
+    public const string Wrench = "";           // wrench
+    public const string Plus = "+";                  // plus
+    public const string Trash = "";            // trash-can
+    public const string Palette = "";          // palette
+    public const string Privacy = "";          // eye-slash
+    public const string Grid = "";             // table-cells
+    public const string Reload = "";           // arrows-rotate
+    public const string Repair = "";           // screwdriver-wrench
+    public const string Wand = "";             // wand-magic-sparkles
+    public const string Window = "";           // window-restore
+    public const string Language = "";         // language
+    // ---- brands (fa-brands-400)
     public const string Windows = "";          // windows
 
-    /// <summary>Equivalencias de los iconos de Windows (Segoe Fluent) usados en botones → Font Awesome.</summary>
+    /// <summary>Equivalences of the Windows icons (Segoe Fluent) used in buttons → Font Awesome.</summary>
     public static readonly IReadOnlyDictionary<string, string> Segoe = new Dictionary<string, string>
     {
-        [""] = CarpetaAbierta, [""] = Carpeta, [""] = CarpetaMas, [""] = Recargar, [""] = Mas,
-        [""] = Copiar, [""] = Buscar, [""] = Escudo, [""] = Papelera, [""] = Deshacer,
-        [""] = Goma, [""] = ArchivoMas, [""] = Imagenes, [""] = Ventana, [""] = Radar,
-        [""] = Cerrar, [""] = Exportar, [""] = Historial, [""] = Llave, [""] = Calendario,
-        [""] = Admin, [""] = Globo, [""] = Candado,
+        [""] = FolderOpen, [""] = Folder, [""] = FolderPlus, [""] = Reload, [""] = Plus,
+        [""] = Copy, [""] = Search, [""] = Shield, [""] = Trash, [""] = Undo,
+        [""] = Eraser, [""] = FilePlus, [""] = Images, [""] = Window, [""] = Radar,
+        [""] = Close, [""] = Export, [""] = History, [""] = Wrench, [""] = Calendar,
+        [""] = Admin, [""] = Globe, [""] = Lock,
     };
 
-    public static string DesdeSegoe(string glifo) => Segoe.TryGetValue(glifo, out var f) ? f : glifo;
+    public static string FromSegoe(string glyph) => Segoe.TryGetValue(glyph, out var f) ? f : glyph;
 
-    public static FontFamily Solida => (FontFamily)Application.Current.Resources["FaSolid"];
-    public static FontFamily Marcas => (FontFamily)Application.Current.Resources["FaBrands"];
+    public static FontFamily Solid => (FontFamily)Application.Current.Resources["FaSolid"];
+    public static FontFamily Brands => (FontFamily)Application.Current.Resources["FaBrands"];
 
-    public static FontIcon Icono(string glifo, double tamano = 14, bool marca = false) =>
-        new() { FontFamily = marca ? Marcas : Solida, Glyph = glifo, FontSize = tamano };
+    public static FontIcon Icon(string glyph, double size = 14, bool brand = false) =>
+        new() { FontFamily = brand ? Brands : Solid, Glyph = glyph, FontSize = size };
 
-    /// <summary>Nombre visible (descripción emergente) y accesible de un botón que solo muestra el icono.</summary>
-    public static void Nombrar(Button b, string nombre, string? descripcion = null)
+    /// <summary>Visible (tooltip) and accessible name of a button that only shows the icon.</summary>
+    public static void Label(Button b, string name, string? description = null)
     {
-        AutomationProperties.SetName(b, nombre);
-        ToolTipService.SetToolTip(b, descripcion is null ? nombre : $"{nombre}\n{descripcion}");
+        AutomationProperties.SetName(b, name);
+        ToolTipService.SetToolTip(b, description is null ? name : $"{name}\n{description}");
     }
 
-    /// <summary>Botón solo con icono.</summary>
-    public static Button Boton(string glifo, string nombre, string? descripcion = null, bool marca = false, bool acento = false)
+    /// <summary>Icon-only button.</summary>
+    public static Button Button(string glyph, string name, string? description = null, bool brand = false, bool accent = false)
     {
-        var b = new Button { Content = Icono(glifo, 14, marca), Padding = new Thickness(11, 7, 11, 7), VerticalAlignment = VerticalAlignment.Center };
-        if (acento) b.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
-        Nombrar(b, nombre, descripcion);
+        var b = new Button { Content = Icon(glyph, 14, brand), Padding = new Thickness(11, 7, 11, 7), VerticalAlignment = VerticalAlignment.Center };
+        if (accent) b.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
+        Label(b, name, description);
         return b;
     }
 }

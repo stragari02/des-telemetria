@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="DesTelemetria.ProcessWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:DesTelemetria.Core"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="TitleBar" Padding="16,0,140,0">
+            <TextBlock x:Name="TitleText" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Header -->
+        <Grid Grid.Row="1" Padding="24,4,24,8" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="TxtName" Style="{StaticResource TitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="TxtDescription" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                <StackPanel x:Name="Marks" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                <Button Click="OpenLocation_Click" ToolTipService.ToolTip="{local:Tr Text='Open the executable folder'}">
+                    <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF07C;" FontSize="14" /><TextBlock Text="{local:Tr Text='Location'}" /></StackPanel>
+                </Button>
+                <Button Click="Terminate_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF28D;" FontSize="14" /><TextBlock Text="{local:Tr Text='End'}" /></StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Padding="24,0,24,0" Spacing="8">
+            <InfoBar x:Name="InfoState" IsClosable="False" />
+            <SelectorBar x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+                <SelectorBarItem Text="{local:Tr Text='Origin and execution'}" Tag="General" IsSelected="True" />
+                <SelectorBarItem Text="{local:Tr Text='Live usage'}" Tag="Usage" />
+                <SelectorBarItem x:Name="TabModules" Text="{local:Tr Text='Modules in memory'}" Tag="Modules" />
+                <SelectorBarItem x:Name="TabNetwork" Text="{local:Tr Text='Network connections'}" Tag="Network" />
+            </SelectorBar>
+        </StackPanel>
+
+        <Grid Grid.Row="3" Padding="24,8,24,16">
+            <!-- ORIGIN -->
+            <ScrollViewer x:Name="GeneralPanel">
+                <StackPanel Spacing="16" Padding="0,0,12,0">
+                    <Border Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="{local:Tr Text='Where it runs from'}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{local:Tr Text='Executable'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock x:Name="TxtPath" IsTextSelectionEnabled="True" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas" FontSize="12" />
+                            </StackPanel>
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{local:Tr Text='Command line (how it was called)'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Border Padding="10" CornerRadius="4" Background="{ThemeResource ControlFillColorDefaultBrush}">
+                                    <TextBlock x:Name="TxtCommand" IsTextSelectionEnabled="True" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas" FontSize="12" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{local:Tr Text='Who launched it (parent process chain)'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <StackPanel x:Name="Chain" Spacing="2" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{local:Tr Text='Child processes'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock x:Name="TxtChildren" TextWrapping="Wrap" IsTextSelectionEnabled="True" FontSize="12" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <Grid x:Name="DataGrid" ColumnSpacing="24" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- USAGE -->
+            <ScrollViewer x:Name="UsagePanel" Visibility="Collapsed">
+                <StackPanel Spacing="16" Padding="0,0,12,0">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="CPU" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock x:Name="UsageCpu" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <Canvas x:Name="CpuChart" Height="90" Background="{ThemeResource ControlFillColorDefaultBrush}" />
+                                <TextBlock Text="{local:Tr Text='Last 60 seconds'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="{local:Tr Text='Memory (private in RAM)'}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock x:Name="UsageMem" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <Canvas x:Name="MemChart" Height="90" Background="{ThemeResource ControlFillColorDefaultBrush}" />
+                                <TextBlock Text="{local:Tr Text='Last 60 seconds'}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <Grid x:Name="UsageGrid" ColumnSpacing="24" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="230" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="230" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- MODULES -->
+            <Grid x:Name="ModulesPanel" Visibility="Collapsed" RowSpacing="8">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtModules" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    <AutoSuggestBox x:Name="ModuleSearch" Grid.Column="1" Width="220" PlaceholderText="{local:Tr Text='Filter DLL…'}" QueryIcon="Find" TextChanged="ModuleSearch_TextChanged" />
+                    <Button Grid.Column="2" Content="{local:Tr Text='Refresh'}" Click="LoadModules_Click" />
+                </Grid>
+                <Grid Grid.Row="1" Padding="12,0" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="200" /><ColumnDefinition Width="80" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="{local:Tr Text='Module'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="1" Text="{local:Tr Text='Company'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="2" Text="{local:Tr Text='Size'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="3" Text="{local:Tr Text='Path loaded in memory'}" FontWeight="SemiBold" FontSize="12" />
+                </Grid>
+                <ListView x:Name="ModuleList" Grid.Row="2" SelectionMode="None">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="MinHeight" Value="30" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="core:Module">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="200" /><ColumnDefinition Width="80" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind Company}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind core:Processes.Bytes(Size)}" VerticalAlignment="Center" FontSize="12" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind Path}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" ToolTipService.ToolTip="{x:Bind Path}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+
+            <!-- NETWORK -->
+            <Grid x:Name="NetworkPanel" Visibility="Collapsed" RowSpacing="8">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtNetwork" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    <Button x:Name="BtnResolve" Grid.Column="1" Click="ResolveNames_Click" AutomationProperties.Name="{local:Tr Text='Resolve names'}">
+                        <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF0AC;" FontSize="14" />
+                    </Button>
+                    <Button Grid.Column="2" Content="{local:Tr Text='Refresh'}" Click="LoadNetwork_Click" />
+                </Grid>
+                <Grid Grid.Row="1" Padding="12,0" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="70" /><ColumnDefinition Width="230" /><ColumnDefinition Width="260" /><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="{local:Tr Text='Protocol'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="1" Text="{local:Tr Text='Local'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="2" Text="{local:Tr Text='Remote'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="3" Text="{local:Tr Text='State'}" FontWeight="SemiBold" FontSize="12" />
+                    <TextBlock Grid.Column="4" Text="{local:Tr Text='Remote host'}" FontWeight="SemiBold" FontSize="12" />
+                </Grid>
+                <ListView x:Name="NetworkList" Grid.Row="2" SelectionMode="None">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="MinHeight" Value="30" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:NetRow">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="70" /><ColumnDefinition Width="230" /><ColumnDefinition Width="260" /><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind Protocol}" VerticalAlignment="Center" FontSize="12" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind Local}" VerticalAlignment="Center" FontSize="12" FontFamily="Cascadia Mono, Consolas" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind Remote}" VerticalAlignment="Center" FontSize="12" FontFamily="Cascadia Mono, Consolas" TextTrimming="CharacterEllipsis" IsTextSelectionEnabled="True" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind State}" VerticalAlignment="Center" FontSize="12" />
+                                <TextBlock Grid.Column="4" Text="{x:Bind Host, Mode=OneWay}" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" IsTextSelectionEnabled="True"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

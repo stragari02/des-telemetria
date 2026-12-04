@@ -1,0 +1,366 @@
+{
+  "_doc": "Heuristic signatures of the scanner. They can be edited without recompiling. Matches ignore case. KnownApps › Note is in English; «Translations» holds it in other languages.",
+  "StrongWords": [
+    "telemetr",
+    "diagtrack",
+    "analytics",
+    "ceip",
+    "sqm",
+    "usagestat",
+    "usage_stat",
+    "usagereport",
+    "usagedata",
+    "datacollect",
+    "data_collect",
+    "crashreport",
+    "crash_report",
+    "crashpad",
+    "crashhandler",
+    "crash_handler",
+    "bugsplat",
+    "sentry",
+    "breakpad",
+    "errorreport",
+    "error_report",
+    "errorreporter",
+    "tracking",
+    "tracker",
+    "metrics",
+    "beacon",
+    "heartbeat",
+    "statistics",
+    "systemanalysis",
+    "systemdiagnosis"
+  ],
+  "WeakWords": [
+    "feedback",
+    "diagnos",
+    "insight",
+    "reporter",
+    "reporting",
+    "survey",
+    "experience",
+    "optimization",
+    "watson"
+  ],
+  "Executables": [
+    "*crashpad_handler*.exe",
+    "*CrashReport*.exe",
+    "*CrashHandler*.exe",
+    "*crash_handler*.exe",
+    "*CrashSender*.exe",
+    "*crash_reporter*.exe",
+    "*ErrorReport*.exe",
+    "*errorreporter*.exe",
+    "BugSplat*.exe",
+    "BsSndRpt*.exe",
+    "*sentry*.exe",
+    "*Telemetry*.exe",
+    "*UsageStats*.exe",
+    "*UsageReport*.exe",
+    "*CEIP*.exe",
+    "*Analytics*.exe",
+    "BlizzardError.exe",
+    "*CrashUploader*.exe",
+    "*crashreporter*.exe",
+    "*DumpUploader*.exe",
+    "*Watchdog*Report*.exe"
+  ],
+  "ExcludedFolders": [
+    "\\WindowsApps\\",
+    "\\Windows Defender",
+    "\\Microsoft\\Edge\\Application\\SetupMetrics",
+    "\\Packages\\",
+    "\\Temp\\",
+    "\\node_modules\\",
+    "\\.nuget\\",
+    "\\Installer\\"
+  ],
+  "ExcludedStartup": [
+    "SecurityHealth",
+    "WindowsDefender",
+    "OneDriveSetup"
+  ],
+  "TelemetryDomains": [
+    "telemetry",
+    "telemetr",
+    "vortex",
+    "watson.",
+    "settings-win",
+    "diagnostic",
+    "events.data.microsoft",
+    "self.events.data",
+    "v10.events",
+    "browser.events",
+    "mobile.events",
+    "functional.events",
+    "umwatson",
+    "oca.microsoft",
+    "sqm.",
+    "analytics",
+    "metrics",
+    "tracking",
+    "tracker",
+    "statistics",
+    "beacon",
+    "collector",
+    "crashlytics",
+    "crashreport",
+    "crash-report",
+    "sentry.io",
+    "bugsnag",
+    "appcenter.ms",
+    "app-measurement",
+    "google-analytics",
+    "googletagmanager",
+    "doubleclick",
+    "adservice",
+    "pagead",
+    ".ads.",
+    "ads.google",
+    "adsystem",
+    "scorecardresearch",
+    "mixpanel",
+    "amplitude",
+    "segment.io",
+    "segment.com",
+    "hotjar",
+    "newrelic",
+    "nr-data",
+    "datadoghq",
+    "braze",
+    "appsflyer",
+    "adjust.com",
+    "branch.io",
+    "facebook.net/tr",
+    "graph.facebook",
+    "clarity.ms",
+    "events.gfe.nvidia",
+    "gfe.nvidia.com/telemetry",
+    "telemetry.nvidia",
+    "asus-telemetry",
+    "rog-live",
+    "data.microsoft.com",
+    "dc.services.visualstudio",
+    "mobile.pipe.aria",
+    "pipe.aria.microsoft",
+    "browser.pipe.aria",
+    "incoming.telemetry.mozilla",
+    "p3a.brave",
+    "usage-ping.brave",
+    "variations.brave",
+    "update.googleapis.com/service/update2"
+  ],
+  "KnownApps": [
+    {
+      "Pattern": "Discord",
+      "Note": "Settings > Privacy & Safety: turn off 'Use data to improve Discord' and 'Use data to customize my Discord experience'.",
+      "Translations": {
+        "es": "Configuración > Privacidad y datos: desactiva 'Usar datos para mejorar Discord' y 'Usar datos para personalizar mi experiencia'."
+      }
+    },
+    {
+      "Pattern": "Zoom",
+      "Note": "Settings > General: turn off sending usage data; on zoom.us > Profile > Privacy review 'Data to improve the product'.",
+      "Translations": {
+        "es": "Configuración > General: desactiva el envío de datos de uso; en zoom.us > Perfil > Privacidad revisa 'Datos para mejorar el producto'."
+      }
+    },
+    {
+      "Pattern": "Slack",
+      "Note": "Preferences > Privacy & visibility: turn off sending usage data.",
+      "Translations": {
+        "es": "Preferencias > Privacidad y visibilidad: desactiva el envío de datos de uso."
+      }
+    },
+    {
+      "Pattern": "Spotify",
+      "Note": "spotify.com > Privacy: turn off 'Tailored advertising' and 'Share registration data'.",
+      "Translations": {
+        "es": "spotify.com > Privacidad: desactiva 'Publicidad personalizada' y 'Compartir datos de registro'."
+      }
+    },
+    {
+      "Pattern": "Steam",
+      "Note": "Settings > Interface: turn off 'Run Steam when my computer starts' if you do not need it.",
+      "Translations": {
+        "es": "Configuración > Interfaz: desactiva 'Arrancar Steam al iniciar el equipo' si no lo necesitas."
+      }
+    },
+    {
+      "Pattern": "Epic Games",
+      "Note": "Settings: turn off 'Run when my computer starts'. UE games include CrashReportClient (it shows up under crash reporters).",
+      "Translations": {
+        "es": "Configuración: desactiva 'Ejecutar al inicio'. Los juegos UE incluyen CrashReportClient (aparece en Reportadores de errores)."
+      }
+    },
+    {
+      "Pattern": "Battle.net",
+      "Note": "Settings > General: turn off 'Launch Battle.net when you start your computer' and, under Privacy, sending data.",
+      "Translations": {
+        "es": "Ajustes > General: desactiva 'Iniciar Battle.net al iniciar el equipo' y en Privacidad el envío de datos."
+      }
+    },
+    {
+      "Pattern": "NVIDIA",
+      "Note": "NVIDIA App > Settings > Privacy: turn off sharing usage and crash data.",
+      "Translations": {
+        "es": "NVIDIA App > Configuración > Privacidad: desactiva compartir datos de uso y de fallos."
+      }
+    },
+    {
+      "Pattern": "ASUS|Armoury|ROG|MyASUS",
+      "Note": "Armoury Crate / MyASUS > Settings > Privacy: turn off data collection and the improvement program.",
+      "Translations": {
+        "es": "Armoury Crate / MyASUS > Ajustes > Privacidad: desactiva la recolección de datos y el programa de mejora."
+      }
+    },
+    {
+      "Pattern": "Adobe",
+      "Note": "Preferences > Usage Information: uncheck; on account.adobe.com > Privacy turn off 'Content analysis'.",
+      "Translations": {
+        "es": "Preferencias > Información de uso: desmarca; en account.adobe.com > Privacidad desactiva 'Análisis de contenido'."
+      }
+    },
+    {
+      "Pattern": "Docker",
+      "Note": "Settings > General: turn off 'Send usage statistics'.",
+      "Translations": {
+        "es": "Settings > General: desactiva 'Send usage statistics'."
+      }
+    },
+    {
+      "Pattern": "JetBrains|IntelliJ|PyCharm|WebStorm|Rider",
+      "Note": "Settings > Appearance & Behavior > System Settings > Data Sharing: turn off.",
+      "Translations": {
+        "es": "Settings > Appearance & Behavior > System Settings > Data Sharing: desactiva."
+      }
+    },
+    {
+      "Pattern": "Visual Studio Code|VSCodium|Cursor|Windsurf|Antigravity",
+      "Note": "Settings: 'telemetry.telemetryLevel': 'off' and turn off experiments.",
+      "Translations": {
+        "es": "Settings: 'telemetry.telemetryLevel': 'off' y desactiva experimentos."
+      }
+    },
+    {
+      "Pattern": "Postman",
+      "Note": "Settings > Data: turn off sending usage data.",
+      "Translations": {
+        "es": "Settings > Data: desactiva el envío de datos de uso."
+      }
+    },
+    {
+      "Pattern": "MongoDB Compass",
+      "Note": "Settings > Privacy: turn off 'Usage Statistics' and 'Crash Reports'.",
+      "Translations": {
+        "es": "Settings > Privacy: desactiva 'Usage Statistics' y 'Crash Reports'."
+      }
+    },
+    {
+      "Pattern": "Unity",
+      "Note": "Unity Hub > Preferences > Privacy: turn off analytics; Unity games include UnityCrashHandler.",
+      "Translations": {
+        "es": "Unity Hub > Preferences > Privacy: desactiva analíticas; los juegos Unity incluyen UnityCrashHandler."
+      }
+    },
+    {
+      "Pattern": "OBS",
+      "Note": "OBS does not send usage telemetry; only review the update checks.",
+      "Translations": {
+        "es": "OBS no envía telemetría de uso; solo revisa las comprobaciones de actualización."
+      }
+    },
+    {
+      "Pattern": "Telegram|WhatsApp|Signal",
+      "Note": "Review contacts and microphone/camera permissions in Windows Settings > Privacy.",
+      "Translations": {
+        "es": "Revisa permisos de contactos y de micrófono/cámara en Configuración de Windows > Privacidad."
+      }
+    },
+    {
+      "Pattern": "CapCut|TikTok",
+      "Note": "ByteDance apps with extensive collection. Consider uninstalling it or using the web version.",
+      "Translations": {
+        "es": "Apps de ByteDance con recolección extensa. Valora desinstalarla o usar la versión web."
+      }
+    },
+    {
+      "Pattern": "Malwarebytes",
+      "Note": "Settings > General: turn off 'Usage and threat statistics'.",
+      "Translations": {
+        "es": "Settings > General: desactiva 'Usage and threat statistics'."
+      }
+    },
+    {
+      "Pattern": "Opera",
+      "Note": "opera://settings/privacy: turn off usage and crash reports; remove 'Browser Assistant' from startup.",
+      "Translations": {
+        "es": "opera://settings/privacy: desactiva informes de uso y de fallos; quita 'Browser Assistant' del inicio."
+      }
+    },
+    {
+      "Pattern": "Teams|Skype",
+      "Note": "Settings > Privacy: turn off optional diagnostic data and remove the app from startup if you do not need it.",
+      "Translations": {
+        "es": "Configuración > Privacidad: desactiva los datos de diagnóstico opcionales y quita la app del inicio si no la necesitas."
+      }
+    },
+    {
+      "Pattern": "Dropbox|Google Drive|Box Drive|MEGA",
+      "Note": "Review in the app preferences the sending of usage statistics and crash reports.",
+      "Translations": {
+        "es": "Revisa en las preferencias de la app el envío de estadísticas de uso y los informes de fallos."
+      }
+    },
+    {
+      "Pattern": "Notion|Figma|Evernote|Obsidian",
+      "Note": "Settings > Privacy: turn off usage analytics if the app allows it.",
+      "Translations": {
+        "es": "Ajustes > Privacidad: desactiva la analítica de uso si la app lo permite."
+      }
+    },
+    {
+      "Pattern": "EA app|Origin|Ubisoft Connect|GOG Galaxy|Riot|Rockstar Games Launcher",
+      "Note": "Settings: turn off starting with Windows and, under privacy, sending usage data.",
+      "Translations": {
+        "es": "Ajustes: desactiva el arranque con Windows y, en privacidad, el envío de datos de uso."
+      }
+    },
+    {
+      "Pattern": "Razer|Synapse|Logitech|G HUB|Corsair|iCUE|SteelSeries",
+      "Note": "Peripheral software: turn off sending usage data and remove it from startup if you save the profiles on the device.",
+      "Translations": {
+        "es": "Software de periféricos: desactiva el envío de datos de uso y quítalo del inicio si guardas los perfiles en el dispositivo."
+      }
+    },
+    {
+      "Pattern": "Dell|SupportAssist|Lenovo|Vantage|HP Support|MSI Center|Acer",
+      "Note": "Manufacturer utility: turn off sending usage data in its settings and uninstall the modules you do not use.",
+      "Translations": {
+        "es": "Utilidad del fabricante: desactiva en sus ajustes el envío de datos de uso y desinstala los módulos que no uses."
+      }
+    },
+    {
+      "Pattern": "AMD Software|Radeon|Intel Driver|Intel Graphics",
+      "Note": "Graphics software: turn off the experience improvement program and crash reports.",
+      "Translations": {
+        "es": "Software de gráficos: desactiva el programa de mejora de la experiencia y los informes de fallos."
+      }
+    },
+    {
+      "Pattern": "Avast|AVG|Avira|McAfee|Norton|Kaspersky|Bitdefender|ESET",
+      "Note": "Third-party antivirus: review in its settings the sending of statistics and the offers of additional products.",
+      "Translations": {
+        "es": "Antivirus de terceros: revisa en su configuración el envío de estadísticas y las ofertas de productos adicionales."
+      }
+    },
+    {
+      "Pattern": "Chrome|Brave|Edge|Firefox|Vivaldi",
+      "Note": "Review the browser privacy settings: usage metrics, crash reports and search suggestions.",
+      "Translations": {
+        "es": "Revisa en ajustes de privacidad del navegador: métricas de uso, informes de fallos y sugerencias de búsqueda."
+      }
+    }
+  ]
+}

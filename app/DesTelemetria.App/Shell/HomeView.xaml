@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.HomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <UserControl.Resources>
+        <!-- Compact HUD card: glass panel with a luminous edge and corner brackets -->
+        <DataTemplate x:Key="CardTemplate" x:DataType="local:ToolCard">
+            <Grid>
+            <Border Padding="12,10" CornerRadius="3" BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{StaticResource HudStrokeBrush}">
+                <Grid RowSpacing="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" CornerRadius="2" BorderThickness="1"
+                                Background="{StaticResource HudTileBrush}" BorderBrush="{ThemeResource HudBracketBrush}">
+                            <FontIcon Glyph="{x:Bind Glyph}" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontSize="15" FontWeight="SemiBold" FontFamily="{StaticResource HudFont}"
+                                   CharacterSpacing="30" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        <FontIcon Grid.Column="2" Glyph="&#xE7EF;" FontSize="12" VerticalAlignment="Center"
+                                  Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                  Visibility="{x:Bind AdminVisibility}" ToolTipService.ToolTip="{x:Bind AdminNote}" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Text="{x:Bind Description}" FontSize="12" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" ToolTipService.ToolTip="{x:Bind Description}" />
+                    <Border Grid.Row="2" Padding="8,4" CornerRadius="5" Background="{x:Bind SummaryBackground, Mode=OneWay}">
+                        <Grid ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ProgressRing Width="12" Height="12" IsActive="True" Visibility="{x:Bind LoadingVisibility, Mode=OneWay}" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind SummaryText, Mode=OneWay}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2"
+                                       TextTrimming="CharacterEllipsis" Foreground="{x:Bind SummaryColor, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind SummaryText, Mode=OneWay}" />
+                        </Grid>
+                    </Border>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="6">
+                        <Button Content="{local:Tr Text=Open}" Style="{StaticResource AccentButtonStyle}" Click="Open_Click" Tag="{x:Bind H.Id}"
+                                MinWidth="64" Padding="10,3" FontSize="12" />
+                        <Button Content="{x:Bind ActionText}" Visibility="{x:Bind ActionVisibility}" IsEnabled="{x:Bind ActionEnabled, Mode=OneWay}"
+                                Click="Action_Click" Tag="{x:Bind H.Id}" Padding="10,3" FontSize="12" />
+                        <Button Click="Window_Click" Tag="{x:Bind H.Id}" ToolTipService.ToolTip="{local:Tr Text='Open in a new window'}" Padding="8,4">
+                            <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF2D2;" FontSize="12" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!-- Corner brackets (top left, bottom right) -->
+            <Border Width="12" Height="12" BorderThickness="2,2,0,0" BorderBrush="{ThemeResource HudBracketBrush}"
+                    HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" />
+            <Border Width="12" Height="12" BorderThickness="0,0,2,2" BorderBrush="{ThemeResource HudBracketBrush}"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="32,20,32,32" Spacing="8" MaxWidth="1400">
+            <Grid ColumnSpacing="12" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="TxtTitle" Style="{StaticResource TitleLargeTextBlockStyle}" FontFamily="{StaticResource HudFont}" CharacterSpacing="40" />
+                    <TextBlock x:Name="TxtSubtitle" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <AutoSuggestBox x:Name="Search" Grid.Column="1" Width="260" QueryIcon="Find"
+                                VerticalAlignment="Center" TextChanged="Search_TextChanged" />
+                <Button Grid.Column="2" VerticalAlignment="Center" Click="Refresh_Click" ToolTipService.ToolTip="{local:Tr Text='Recompute the state of all cards'}">
+                    <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" />
+                </Button>
+            </Grid>
+            <InfoBar x:Name="InfoHome" IsClosable="True" />
+            <StackPanel x:Name="Groups" Spacing="16" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

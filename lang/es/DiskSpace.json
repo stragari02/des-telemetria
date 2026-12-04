@@ -1,0 +1,9 @@
+{
+  "{0:N0} files · {1} · {2}": "{0:N0} archivos · {1} · {2}",
+  "Walking ({0} → {1} thread)…": "Recorriendo ({0} → {1} hilo)…",
+  "Walking ({0} → {1} threads)…": "Recorriendo ({0} → {1} hilos)…",
+  "Unknown": "Desconocido",
+  "Checking project activity…": "Comprobando la actividad de los proyectos…",
+  "Comparing {0:N0} files with the same size…": "Comparando {0:N0} archivos con el mismo tamaño…",
+  "Duplicates: {0:N0} of {1:N0} size groups compared…": "Duplicados: {0:N0} de {1:N0} grupos de tamaño comparados…"
+}

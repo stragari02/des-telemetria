@@ -1,193 +1,255 @@
 using System.Diagnostics;
+using DesTelemetria.Core;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
 
 namespace DesTelemetria;
 
 /// <summary>
-/// Armazón: inicio con tarjetas de herramientas + anfitrión de la herramienta abierta, con ruta de navegación.
-/// Las vistas abiertas se conservan (no se pierde su estado al volver al inicio).
+/// Shell: home with tool cards + host of the open tool, with a breadcrumb.
+/// Open views are kept (their state is not lost when going back home).
+/// When the language changes, the menu, the home page and the views are rebuilt in the new language.
 /// </summary>
 public sealed partial class MainWindow : Window
 {
-    private readonly Dictionary<string, FrameworkElement> _vistas = new();
-    private readonly List<HerramientaWindow> _ventanas = new();
-    private Herramienta? _actual;
+    private readonly Dictionary<string, FrameworkElement> _views = new();
+    private readonly List<ToolWindow> _windows = new();
+    private Tool? _current;
+    private HomeView _home = null!;
 
     public MainWindow()
     {
         InitializeComponent();
         ExtendsContentIntoTitleBar = true;
-        SetTitleBar(BarraTitulo);
-        Tema.Aplicar(this);
+        SetTitleBar(TitleBarGrid);
+        Theme.Apply(this);
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1480, 940));
 
-        TextoModo.Text = App.EsAdmin ? "· Administrador" : "· Usuario estándar";
-        BtnRelanzarAdmin.Visibility = App.EsAdmin ? Visibility.Collapsed : Visibility.Visible;
-        IndicadorAdmin.Visibility = App.EsAdmin ? Visibility.Visible : Visibility.Collapsed;
+        BtnRelaunchAdmin.Visibility = App.IsAdmin ? Visibility.Collapsed : Visibility.Visible;
+        AdminIndicator.Visibility = App.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
 
-        Inicio.AbrirSolicitado += (h, nueva) => { if (nueva) AbrirEnVentana(h); else Abrir(h); };
-        Inicio.AccionCompletada += h => (_vistas.GetValueOrDefault(h.Id) as IVistaHerramienta)?.Recargar();
-        ConstruirMenu();
-        ActualizarRuta();
+        CreateHome();
+        ApplyTexts();
+        BuildMenu();
+        UpdateBreadcrumb();
+        Lang.Changed += OnLanguageChanged;
         Closed += (_, _) =>
         {
-            foreach (var v in _vistas.Values.OfType<IVistaHerramienta>()) v.Desactivar();
-            foreach (var w in _ventanas.ToList()) w.Close();
+            Lang.Changed -= OnLanguageChanged;
+            foreach (var v in _views.Values.OfType<IToolView>()) v.Deactivate();
+            foreach (var w in _windows.ToList()) w.Close();
         };
-        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => Inicio.ActualizarInicial());
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => _home.RefreshInitial());
     }
 
-    // ------------------------------------------------------------ menú lateral
-    private readonly Dictionary<string, NavigationViewItem> _menu = new();
-    private string? _categoria;      // categoría que muestra el inicio (null = todas)
-    private bool _sincronizando;     // evita que seleccionar por código vuelva a navegar
-
-    private static string GlifoCategoria(string c) => c switch
+    private void CreateHome()
     {
-        Categorias.Privacidad => Fa.Privacidad, Categorias.Seguridad => Fa.Escudo, Categorias.Sistema => Fa.Reparar,
-        Categorias.Apariencia => Fa.Paleta, _ => Fa.Carpeta
+        if (_home is not null) ContentArea.Children.Remove(_home);
+        _home = new HomeView { Visibility = _current is null ? Visibility.Visible : Visibility.Collapsed };
+        _home.OpenRequested += (h, newWindow) => { if (newWindow) OpenInWindow(h); else Open(h); };
+        _home.ActionCompleted += h => (_views.GetValueOrDefault(h.Id) as IToolView)?.Reload();
+        ContentArea.Children.Insert(0, _home);
+    }
+
+    /// <summary>Texts of the window itself (they are not in XAML so they follow a language change).</summary>
+    private void ApplyTexts()
+    {
+        TxtMode.Text = App.IsAdmin ? T("· Administrator") : T("· Standard user");
+        TxtNewWindow.Text = T("New window");
+        TxtAdmin.Text = T("Administrator");
+        Menu.PaneTitle = T("Categories");
+        ToolTipService.SetToolTip(BtnBack, T("Back to Tools (Alt+←)"));
+        ToolTipService.SetToolTip(BtnNewWindow, T("Also open this tool in a new window (to have several side by side)"));
+        Fa.Label(BtnLanguage, T("Language"), T("Change the language of the app"));
+        Fa.Label(BtnThemes, T("Themes"), T("Change the colors of the app"));
+        Fa.Label(BtnRelaunchAdmin, T("Relaunch as administrator"),
+            T("Closes and reopens the app with administrator permissions (Windows will ask for confirmation). Keeps the open tool."));
+        ToolTipService.SetToolTip(AdminIndicator, T("The app runs with administrator permissions: all tools have full access."));
+        Ui.SensitiveTexts(SensitiveInfo);
+    }
+
+    // ------------------------------------------------------------ language
+    /// <summary>Unapplied changes in the open views and windows.</summary>
+    public int PendingChanges => _views.Values.OfType<IToolView>().Sum(v => v.PendingChanges) + _windows.Sum(w => w.PendingChanges);
+
+    /// <summary>Rebuilds everything in the new language: menu, home, catalog and the open tool (as a new instance).</summary>
+    private void OnLanguageChanged()
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            var reopen = _current;
+            var category = _categoryShown;
+            (Host.Content as IToolView)?.Deactivate();
+            foreach (var v in _views.Values.OfType<IToolView>()) v.Deactivate();
+            _views.Clear();
+            Host.Content = null;
+            _current = null;
+            Context.ResetCatalog();
+
+            ApplyTexts();
+            CreateHome();
+            Menu.MenuItems.Clear();
+            _menu.Clear();
+            BuildMenu();
+            _home.RefreshAll();
+            if (reopen is not null) Open(reopen);
+            else ShowCategory(category);
+        });
+    }
+
+    // ------------------------------------------------------------ side menu
+    private readonly Dictionary<string, NavigationViewItem> _menu = new();
+    private string? _categoryShown;   // category shown by the home page (null = all)
+    private bool _syncing;            // avoids that selecting from code navigates again
+
+    private static string CategoryGlyph(string c) => c switch
+    {
+        Categories.Privacy => Fa.Privacy, Categories.Security => Fa.Shield, Categories.System => Fa.Repair,
+        Categories.Settings => Fa.Palette, _ => Fa.Folder
     };
 
-    private void ConstruirMenu()
+    private void BuildMenu()
     {
-        var todas = new NavigationViewItem { Content = "Todas las herramientas", Tag = "*", Icon = Fa.Icono(Fa.Cuadricula, 15) };
-        Menu.MenuItems.Add(todas); _menu["*"] = todas;
+        var all = new NavigationViewItem { Content = T("All tools"), Tag = "*", Icon = Fa.Icon(Fa.Grid, 15) };
+        Menu.MenuItems.Add(all); _menu["*"] = all;
         Menu.MenuItems.Add(new NavigationViewItemSeparator());
-        foreach (var cat in Categorias.Orden)
+        foreach (var cat in Categories.Order)
         {
-            var item = new NavigationViewItem { Content = cat, Tag = "cat:" + cat, Icon = Fa.Icono(GlifoCategoria(cat), 15), SelectsOnInvoked = true };
-            ToolTipService.SetToolTip(item, Categorias.Descripcion(cat));
-            foreach (var h in Herramientas.Todas.Where(h => h.Categoria == cat))
+            var item = new NavigationViewItem { Content = Categories.Title(cat), Tag = "cat:" + cat, Icon = Fa.Icon(CategoryGlyph(cat), 15), SelectsOnInvoked = true };
+            ToolTipService.SetToolTip(item, Categories.Description(cat));
+            foreach (var h in Tools.All.Where(h => h.Category == cat))
             {
-                var hi = new NavigationViewItem { Content = h.Nombre, Tag = "h:" + h.Id, Icon = new FontIcon { Glyph = h.Glifo } };
-                ToolTipService.SetToolTip(hi, h.Descripcion);
+                var hi = new NavigationViewItem { Content = h.Name, Tag = "h:" + h.Id, Icon = new FontIcon { Glyph = h.Glyph } };
+                ToolTipService.SetToolTip(hi, h.Description);
                 item.MenuItems.Add(hi); _menu["h:" + h.Id] = hi;
             }
             Menu.MenuItems.Add(item); _menu["cat:" + cat] = item;
         }
-        Seleccionar("*");
+        Select("*");
     }
 
-    /// <summary>Marca un elemento del menú sin navegar (desplegando su categoría si es una herramienta).</summary>
-    private void Seleccionar(string clave)
+    /// <summary>Marks a menu item without navigating (expanding its category if it is a tool).</summary>
+    private void Select(string key)
     {
-        if (!_menu.TryGetValue(clave, out var item)) return;
-        _sincronizando = true;
+        if (!_menu.TryGetValue(key, out var item)) return;
+        _syncing = true;
         try
         {
-            if (clave.StartsWith("h:") && Herramientas.Buscar(clave[2..]) is { } h && _menu.TryGetValue("cat:" + h.Categoria, out var padre)) Desplegar(padre);
-            if (clave.StartsWith("cat:")) Desplegar(item);
+            if (key.StartsWith("h:") && Tools.Find(key[2..]) is { } h && _menu.TryGetValue("cat:" + h.Category, out var parent)) Expand(parent);
+            if (key.StartsWith("cat:")) Expand(item);
             Menu.SelectedItem = item;
         }
-        finally { _sincronizando = false; }
+        finally { _syncing = false; }
     }
 
-    /// <summary>Despliega una categoría del menú. Se aplaza un ciclo: dentro de SelectionChanged NavigationView lo revierte.</summary>
-    private void Desplegar(NavigationViewItem item) =>
+    /// <summary>Expands a menu category. Deferred one cycle: inside SelectionChanged NavigationView reverts it.</summary>
+    private void Expand(NavigationViewItem item) =>
         DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => item.IsExpanded = true);
 
     private void Menu_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        if (_sincronizando || args.SelectedItem is not NavigationViewItem { Tag: string t } item) return;
-        if (t == "*") MostrarCategoria(null);
-        else if (t.StartsWith("cat:")) MostrarCategoria(t[4..]);
-        else if (t.StartsWith("h:")) Abrir(t[2..]);
+        if (_syncing || args.SelectedItem is not NavigationViewItem { Tag: string t }) return;
+        if (t == "*") ShowCategory(null);
+        else if (t.StartsWith("cat:")) ShowCategory(t[4..]);
+        else if (t.StartsWith("h:")) Open(t[2..]);
     }
 
-    // ------------------------------------------------------------ navegación
-    public FrameworkElement Abrir(Herramienta h)
+    // ------------------------------------------------------------ navigation
+    public FrameworkElement Open(Tool h)
     {
-        if (_actual == h && Host.Content is FrameworkElement ya) return ya;
-        (Host.Content as IVistaHerramienta)?.Desactivar();
-        if (!_vistas.TryGetValue(h.Id, out var vista)) _vistas[h.Id] = vista = h.Crear();
-        _actual = h;
-        _categoria = h.Categoria;
-        Host.Content = vista;
+        if (_current == h && Host.Content is FrameworkElement already) return already;
+        (Host.Content as IToolView)?.Deactivate();
+        if (!_views.TryGetValue(h.Id, out var view)) _views[h.Id] = view = h.Create();
+        _current = h;
+        _categoryShown = h.Category;
+        Host.Content = view;
         Host.Visibility = Visibility.Visible;
-        Inicio.Visibility = Visibility.Collapsed;
-        (vista as IVistaHerramienta)?.Activar();
-        Seleccionar("h:" + h.Id);
-        ActualizarRuta();
-        return vista;
+        SensitiveInfo.IsOpen = h.Sensitive;
+        _home.Visibility = Visibility.Collapsed;
+        (view as IToolView)?.Activate();
+        Select("h:" + h.Id);
+        UpdateBreadcrumb();
+        return view;
     }
 
-    public FrameworkElement? Abrir(string id) => Herramientas.Buscar(id) is { } h ? Abrir(h) : null;
+    public FrameworkElement? Open(string id) => Tools.Find(id) is { } h ? Open(h) : null;
 
-    /// <summary>Muestra en el inicio las herramientas de una categoría (null = todas), cerrando la herramienta abierta.</summary>
-    public void MostrarCategoria(string? cat)
+    /// <summary>Shows the tools of one category on the home page (null = all), closing the open tool.</summary>
+    public void ShowCategory(string? cat)
     {
-        if (_actual is { } abierta)
+        if (_current is { } open)
         {
-            (Host.Content as IVistaHerramienta)?.Desactivar();
+            (Host.Content as IToolView)?.Deactivate();
             Host.Content = null;
-            _actual = null;
+            _current = null;
             Host.Visibility = Visibility.Collapsed;
-            Inicio.Visibility = Visibility.Visible;
-            _ = Inicio.Actualizar(abierta.Id);
+            _home.Visibility = Visibility.Visible;
+            _ = _home.Refresh(open.Id);
         }
-        _categoria = cat;
-        Inicio.MostrarCategoria(cat);
-        Seleccionar(cat is null ? "*" : "cat:" + cat);
-        ActualizarRuta();
+        SensitiveInfo.IsOpen = false;
+        _categoryShown = cat;
+        _home.ShowCategory(cat);
+        Select(cat is null ? "*" : "cat:" + cat);
+        UpdateBreadcrumb();
     }
 
-    /// <summary>Volver: de la herramienta a su categoría, y de la categoría a todas.</summary>
-    public void IrAInicio() => MostrarCategoria(_actual is not null ? _actual.Categoria : null);
+    /// <summary>Back: from the tool to its category, and from the category to all.</summary>
+    public void GoHome() => ShowCategory(_current is not null ? _current.Category : null);
 
-    private void ActualizarRuta()
+    private void UpdateBreadcrumb()
     {
-        var items = new List<string> { "Herramientas" };
-        if (_actual is not null) { items.Add(_actual.Categoria); items.Add(_actual.Nombre); }
-        else if (_categoria is not null) items.Add(_categoria);
-        Ruta.ItemsSource = items;
-        BtnVolver.IsEnabled = _actual is not null || _categoria is not null;
-        BtnVentanaNueva.Visibility = _actual is null ? Visibility.Collapsed : Visibility.Visible;
-        Title = _actual is not null ? $"{_actual.Nombre} · des-telemetria" : _categoria is not null ? $"{_categoria} · des-telemetria" : "des-telemetria";
+        var items = new List<string> { T("Tools") };
+        if (_current is not null) { items.Add(Categories.Title(_current.Category)); items.Add(_current.Name); }
+        else if (_categoryShown is not null) items.Add(Categories.Title(_categoryShown));
+        Breadcrumb.ItemsSource = items;
+        BtnBack.IsEnabled = _current is not null || _categoryShown is not null;
+        BtnNewWindow.Visibility = _current is null ? Visibility.Collapsed : Visibility.Visible;
+        Title = _current is not null ? $"{_current.Name} · des-telemetria"
+              : _categoryShown is not null ? $"{Categories.Title(_categoryShown)} · des-telemetria" : "des-telemetria";
     }
 
-    private void Ruta_ItemClicked(BreadcrumbBar sender, BreadcrumbBarItemClickedEventArgs args)
+    private void Breadcrumb_ItemClicked(BreadcrumbBar sender, BreadcrumbBarItemClickedEventArgs args)
     {
-        if (args.Index == 0) MostrarCategoria(null);
-        else if (args.Index == 1) MostrarCategoria(_actual?.Categoria ?? _categoria);
+        if (args.Index == 0) ShowCategory(null);
+        else if (args.Index == 1) ShowCategory(_current?.Category ?? _categoryShown);
     }
 
-    private void Volver_Click(object sender, RoutedEventArgs e) => IrAInicio();
+    private void Back_Click(object sender, RoutedEventArgs e) => GoHome();
 
-    private void VentanaNueva_Click(object sender, RoutedEventArgs e)
+    private void NewWindow_Click(object sender, RoutedEventArgs e)
     {
-        if (_actual is { } h) AbrirEnVentana(h);
+        if (_current is { } h) OpenInWindow(h);
     }
 
-    public void AbrirEnVentana(Herramienta h)
+    public void OpenInWindow(Tool h)
     {
-        var w = new HerramientaWindow(h);
-        _ventanas.Add(w);
-        w.Closed += (_, _) => _ventanas.Remove(w);
+        var w = new ToolWindow(h);
+        _windows.Add(w);
+        w.Closed += (_, _) => _windows.Remove(w);
         w.Activate();
     }
 
-    // ------------------------------------------------------------ relanzar como administrador
-    private void Elevar_Click(object sender, RoutedEventArgs e) => RelanzarComoAdmin();
-    private void Temas_Click(object sender, RoutedEventArgs e) => Abrir("temas");
+    // ------------------------------------------------------------ relaunch as administrator
+    private void Elevate_Click(object sender, RoutedEventArgs e) => RelaunchAsAdmin();
+    private void Themes_Click(object sender, RoutedEventArgs e) => Open("themes");
+    private void Language_Click(object sender, RoutedEventArgs e) => Open("language");
 
-    /// <summary>Relanza la app elevada (UAC) reabriendo la herramienta actual y cierra esta instancia.</summary>
-    public async void RelanzarComoAdmin()
+    /// <summary>Relaunches the app elevated (UAC) reopening the current tool and closes this instance.</summary>
+    public async void RelaunchAsAdmin()
     {
-        if (App.EsAdmin) return;
+        if (App.IsAdmin) return;
 
-        var pendientes = _vistas.Values.OfType<IVistaHerramienta>().Sum(v => v.CambiosPendientes)
-                         + _ventanas.Sum(w => w.CambiosPendientes);
-        if (pendientes > 0)
+        var pending = PendingChanges;
+        if (pending > 0)
         {
             var dlg = new ContentDialog
             {
-                XamlRoot = Raiz.XamlRoot,
-                Title = "Hay cambios sin aplicar",
-                Content = $"Tienes {pendientes} cambios pendientes que se perderán al relanzar la app. ¿Relanzar igualmente?",
-                PrimaryButtonText = "Relanzar", CloseButtonText = "Cancelar", DefaultButton = ContentDialogButton.Close
+                XamlRoot = Root.XamlRoot,
+                Title = T("There are unapplied changes"),
+                Content = T("You have {0} pending changes that will be lost when relaunching the app. Relaunch anyway?", pending),
+                PrimaryButtonText = T("Relaunch"), CloseButtonText = T("Cancel"), DefaultButton = ContentDialogButton.Close
             };
             if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
         }
@@ -198,44 +260,46 @@ public sealed partial class MainWindow : Window
             {
                 UseShellExecute = true,
                 Verb = "runas",
-                Arguments = _actual is null ? "" : $"--herramienta {_actual.Id}",
+                Arguments = _current is null ? "" : $"--tool {_current.Id}",
                 WorkingDirectory = AppContext.BaseDirectory
             });
-            foreach (var v in _vistas.Values.OfType<IVistaHerramienta>()) v.Desactivar();
+            foreach (var v in _views.Values.OfType<IToolView>()) v.Deactivate();
             Application.Current.Exit();
         }
         catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
-            await Aviso("Elevación cancelada", "No se concedieron permisos de administrador; la app sigue en modo usuario estándar.");
+            await Notice(T("Elevation cancelled"), T("Administrator permissions were not granted; the app stays in standard user mode."));
         }
         catch (Exception ex)
         {
-            await Aviso("No se pudo relanzar como administrador", ex.Message);
+            await Notice(T("Could not relaunch as administrator"), ex.Message);
         }
     }
 
-    private async Task Aviso(string titulo, string texto) =>
-        await new ContentDialog { XamlRoot = Raiz.XamlRoot, Title = titulo, Content = texto, CloseButtonText = "Cerrar" }.ShowAsync();
+    private async Task Notice(string title, string text) =>
+        await new ContentDialog { XamlRoot = Root.XamlRoot, Title = title, Content = text, CloseButtonText = T("Close") }.ShowAsync();
 
-    // ------------------------------------------------------------ argumentos de línea de comandos
-    /// <summary>--herramienta &lt;id&gt; · --procesos · --detalle &lt;PID&gt; · --buscar-ocultos</summary>
-    public void ProcesarArgumentos(string[] a)
+    // ------------------------------------------------------------ command line arguments
+    /// <summary>--tool &lt;id&gt; · --processes · --detail &lt;PID&gt; · --find-hidden (the Spanish names still work).</summary>
+    public void ProcessArguments(string[] a)
     {
-        string? Valor(string nombre)
+        string? Value(params string[] names)
         {
-            var i = Array.FindIndex(a, x => x.Equals(nombre, StringComparison.OrdinalIgnoreCase));
+            var i = Array.FindIndex(a, x => names.Any(n => x.Equals(n, StringComparison.OrdinalIgnoreCase)));
             return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
         }
-        bool Tiene(string nombre) => a.Any(x => x.Equals(nombre, StringComparison.OrdinalIgnoreCase));
+        bool Has(params string[] names) => a.Any(x => names.Any(n => x.Equals(n, StringComparison.OrdinalIgnoreCase)));
 
         DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, async () =>
         {
-            if (Valor("--herramienta") is { } id) Abrir(id);
-            if (Tiene("--procesos") || Tiene("--buscar-ocultos") || Valor("--detalle") is not null)
+            if (Value("--tool", "--herramienta") is { } id) Open(id);
+            var detail = Value("--detail", "--detalle");
+            var hidden = Has("--find-hidden", "--buscar-ocultos");
+            if (Has("--processes", "--procesos") || hidden || detail is not null)
             {
-                var v = (ProcesosView)Abrir("procesos")!;
-                if (int.TryParse(Valor("--detalle"), out var pid)) await v.AbrirDetallePid(pid);
-                if (Tiene("--buscar-ocultos")) await v.BuscarOcultos();
+                var v = (ProcessesView)Open("processes")!;
+                if (int.TryParse(detail, out var pid)) await v.OpenDetailPid(pid);
+                if (hidden) await v.FindHidden();
             }
         });
     }

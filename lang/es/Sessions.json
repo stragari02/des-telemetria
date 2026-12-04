@@ -1,0 +1,17 @@
+{
+  "Registry {0}": "Registro {0}",
+  "Service {0} disabled": "Servicio {0} deshabilitado",
+  "Scheduled tasks disabled ({0})": "Tareas programadas deshabilitadas ({0})",
+  "Environment variable {0}": "Variable de entorno {0}",
+  "In quarantine: {0}": "En cuarentena: {0}",
+  "Permanently deleted (cannot be restored): {0}": "Eliminado definitivamente (no restaurable): {0}",
+  "Defender: {0} · {1}": "Defender: {0} · {1}",
+  "{0} PATH: {1} entries removed": "PATH de {0}: quitadas {1} entradas",
+  "Firewall rule {0}": "Regla de firewall {0}",
+  "Removed from startup: {0}": "Quitado del inicio: {0}",
+  "Event log {0} disabled": "Registro de eventos {0} desactivado",
+  "Setting in {0}": "Ajuste en {0}",
+  "Folder moved to the Recycle Bin: {0}": "Carpeta a la papelera: {0}",
+  "File moved to the Recycle Bin: {0}": "Archivo a la papelera: {0}",
+  "Broken link deleted: {0}": "Enlace roto eliminado: {0}"
+}

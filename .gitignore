@@ -1,31 +1,40 @@
-# ── Datos que la app genera en TU equipo (nunca se suben) ─────────────────────
-# respaldos: estado previo de cada cambio, para deshacer
-respaldos/
-# escaneo: resultados de análisis, cachés, tema elegido, registros
-escaneo/
-# cuarentena: archivos apartados por el analizador
-cuarentena/
-# reportes y dictamen: informes de auditoría de este equipo
-reportes/
+# ── Data the app creates on YOUR computer (never uploaded) ─────────────────────
+# backups: previous state of every change, to undo it
+backups/
+# data: analysis results, caches, settings (theme and language), logs
+data/
+# quarantine: files set aside by the analyzer
+quarantine/
+# reports: audit reports of this computer
+reports/
 DICTAMEN.md
 *.log
 
-# ── Capturas de pantalla e imágenes (pueden mostrar datos del equipo) ──────────
+# Data of the Spanish version (kept locally, converted on the first start)
+legacy/
+respaldos/
+escaneo/
+cuarentena/
+reportes/
+
+# ── Screenshots and images (they may show data of the computer) ────────────────
 *.png
 *.jpg
 *.jpeg
 *.gif
 *.bmp
 
-# ── Pruebas locales ────────────────────────────────────────────────────────────
+# ── Local tests ─────────────────────────────────────────────────────────────────
+tests/
 pruebas/
 
-# ── Compilación y herramientas ─────────────────────────────────────────────────
+# ── Build and tools ─────────────────────────────────────────────────────────────
 bin/
 obj/
 .vs/
 *.user
 .respaldo-codigo-*.zip
+.code-backup-*.zip
 
-# Notas locales (no se suben)
+# Local notes (not uploaded)
 *.local.md

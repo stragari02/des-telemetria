@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.LocalNetworkView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="460" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Spacing="8">
+            <InfoBar x:Name="InfoResult" IsClosable="True" />
+            <ProgressBar x:Name="Bar" Maximum="100" Visibility="Collapsed" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="{local:Tr Text='Local network scanner'}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Name="TxtSubtitle" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button x:Name="BtnScan" Grid.Column="1" Click="Scan_Click" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF002;" FontSize="14" /><TextBlock Text="{local:Tr Text='Scan network'}" /></StackPanel>
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumDevices" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="{local:Tr Text='Devices on the network'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumNew" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" /><TextBlock Text="{local:Tr Text='New since the last scan'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
+                <StackPanel><TextBlock x:Name="NumCritical" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" /><TextBlock Text="{local:Tr Text='With dangerous services'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource Card}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel><TextBlock x:Name="NumPorts" Text="–" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock Text="{local:Tr Text='Open ports in total'}" Style="{StaticResource BodyStrongTextBlockStyle}" /></StackPanel>
+            </Border>
+        </Grid>
+
+        <ListView x:Name="DeviceList" Grid.Row="3" ItemsSource="{x:Bind Devices}" SelectionMode="Single" SelectionChanged="DeviceList_SelectionChanged">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:DeviceItem">
+                    <Grid Padding="2,8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle RadiusX="2" RadiusY="2" Fill="{x:Bind RiskColor}" />
+                        <FontIcon Grid.Column="1" Glyph="{x:Bind Glyph}" FontSize="20" />
+                        <StackPanel Grid.Column="2" Spacing="2">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{x:Bind IpText}" FontWeight="SemiBold" FontFamily="Cascadia Mono, Consolas" />
+                                <TextBlock Text="{x:Bind KindText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Border Padding="5,0" CornerRadius="4" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind NewVis}">
+                                    <TextBlock Text="{local:Tr Text='New'}" FontSize="11" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{x:Bind NameMac}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="3" Text="{x:Bind PortsText}" FontSize="12" VerticalAlignment="Center" FontFamily="Cascadia Mono, Consolas"
+                                   MaxWidth="320" TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Border Grid.Row="3" Grid.Column="1" Margin="12,0,0,0" Padding="18" CornerRadius="3"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{StaticResource HudStrokeBrush}" BorderThickness="1">
+            <Grid>
+                <TextBlock x:Name="DetEmpty" Text="{local:Tr Text='Press «Scan network» and select a device to see its services and what to do.'}"
+                           TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <ScrollViewer x:Name="DetPanel" Visibility="Collapsed">
+                    <StackPanel x:Name="DetContent" Spacing="10" />
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

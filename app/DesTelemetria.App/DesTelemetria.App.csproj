@@ -12,13 +12,13 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>None</WindowsPackageType>
-    <!-- Autocontenido: no depende de la versión del Windows App Runtime instalada -->
+    <!-- Self-contained: does not depend on the installed Windows App Runtime version -->
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <SelfContained>false</SelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -30,10 +30,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- El catálogo es el mismo que usan los scripts PowerShell -->
-    <Content Include="..\..\catalogo.json" Link="catalogo.json" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="..\..\firmas.json" Link="firmas.json" CopyToOutputDirectory="PreserveNewest" />
-    <!-- Font Awesome Free 7.3.1 (iconos CC BY 4.0, fuentes SIL OFL 1.1: ver Assets/FontAwesome/LICENSE.txt) -->
+    <!-- T("English text") translates into the current language from any file -->
+    <Using Include="DesTelemetria.Core.Lang" Static="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The catalog, signatures and translations are the same the PowerShell scripts use -->
+    <Content Include="..\..\catalog.json" Link="catalog.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\signatures.json" Link="signatures.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Font Awesome Free 7.3.1 (icons CC BY 4.0, fonts SIL OFL 1.1: see Assets/FontAwesome/LICENSE.txt) -->
     <Content Include="Assets\FontAwesome\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

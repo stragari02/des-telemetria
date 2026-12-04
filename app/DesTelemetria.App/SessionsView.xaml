@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DesTelemetria.SessionsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DesTelemetria">
+
+    <Grid Padding="24,8,16,12" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <InfoBar x:Name="InfoResult" IsClosable="True" />
+
+        <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{local:Tr Text='Saved sessions'}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                           Text="{local:Tr Text='Each time a tool applies changes, a session with the previous state is saved. From here it is restored whole or change by change, from the newest to the oldest. Compatible with Revert.ps1.'}" />
+            </StackPanel>
+            <Button Grid.Column="1" Click="Folder_Click" VerticalAlignment="Center" ToolTipService.ToolTip="{local:Tr Text='Open the backups folder'}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF07C;" FontSize="14" /><TextBlock Text="{local:Tr Text='Folder'}" /></StackPanel>
+            </Button>
+            <Button x:Name="BtnPoint" Grid.Column="2" Click="Point_Click" VerticalAlignment="Center" AutomationProperties.Name="{local:Tr Text='Create restore point'}">
+                <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF1DA;" FontSize="14" />
+            </Button>
+            <Button Grid.Column="3" Click="Reload_Click" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF021;" FontSize="14" /><TextBlock Text="{local:Tr Text='Refresh'}" /></StackPanel>
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="380" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Session list -->
+            <ListView x:Name="SessionList" SelectionChanged="Session_SelectionChanged" SelectionMode="Single"
+                      Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="3" Padding="0,4" />
+
+            <!-- Detail -->
+            <Grid Grid.Column="1" RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="TxtSessionTitle" Text="{local:Tr Text='Select a session'}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="TxtSessionDetail" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <InfoBar x:Name="InfoConflict" Grid.Row="1" Severity="Warning" IsClosable="False" Title="{local:Tr Text='A later session changed the same thing again'}" />
+                <ScrollViewer Grid.Row="2">
+                    <StackPanel x:Name="ChangesPanel" Spacing="6" Padding="0,0,12,0" />
+                </ScrollViewer>
+                <Grid Grid.Row="3" Padding="16,12" ColumnSpacing="10" CornerRadius="3"
+                      Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{StaticResource HudStrokeBrush}" BorderThickness="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtSelection" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <Button x:Name="BtnRestoreSelected" Grid.Column="1" Click="RestoreSelected_Click" IsEnabled="False"
+                            AutomationProperties.Name="{local:Tr Text='Restore the marked ones'}" ToolTipService.ToolTip="{local:Tr Text='Restore the marked ones'}">
+                        <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF0AE;" FontSize="14" />
+                    </Button>
+                    <Button x:Name="BtnRestoreAll" Grid.Column="2" Click="RestoreAll_Click" IsEnabled="False" Style="{StaticResource AccentButtonStyle}"
+                            AutomationProperties.Name="{local:Tr Text='Restore the session'}" ToolTipService.ToolTip="{local:Tr Text='Restore the whole session'}">
+                        <FontIcon FontFamily="{StaticResource FaSolid}" Glyph="&#xF2EA;" FontSize="14" />
+                    </Button>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
