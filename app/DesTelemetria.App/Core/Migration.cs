@@ -46,7 +46,7 @@ public static class Migration
                     {
                         case "respaldos": Backups(oldDir, newDir, m, log); break;
                         case "cuarentena": Quarantine(oldDir, newDir, m, log); break;
-                        case "escaneo": Data(root, oldDir, newDir, m, log); break;
+                        case "escaneo": Data(oldDir, newDir, m, log); break;
                         case "reportes": Reports(oldDir, newDir, m, log); break;
                     }
                     MoveToLegacy(root, oldDir, log);
@@ -94,7 +94,7 @@ public static class Migration
         }
     }
 
-    private static void Data(string root, string oldDir, string newDir, Map m, List<string> log)
+    private static void Data(string oldDir, string newDir, Map m, List<string> log)
     {
         foreach (var (oldName, newName) in m.DataFiles)
         {

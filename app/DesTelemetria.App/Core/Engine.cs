@@ -349,7 +349,7 @@ public sealed class Engine
                 break;
             // Space and link tools (recoverable file operations).
             case "File":
-                SafeFiles.RestoreFromRecycleBin(S("Original"), DateTime.TryParse(S("Date"), out var f) ? f : DateTime.MinValue);
+                SafeFiles.RestoreFromRecycleBin(S("Original"), DateTime.TryParse(S("Date"), System.Globalization.CultureInfo.CurrentCulture, System.Globalization.DateTimeStyles.None, out var f) ? f : DateTime.MinValue);
                 break;
             case "Link":
                 SafeFiles.RecreateLink(b);

@@ -58,7 +58,7 @@ public static class Network
         }
 
         // Apps blocked by us (they have no connections, but must be unblockable)
-        foreach (var (name, path) in rules)
+        foreach (var (_, path) in rules)
         {
             if (string.IsNullOrEmpty(path)) continue;
             var key = path.ToLowerInvariant();

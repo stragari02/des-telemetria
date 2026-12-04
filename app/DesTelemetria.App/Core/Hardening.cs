@@ -273,7 +273,7 @@ public static class Hardening
             }
             catch { }
             var pause = Reg(RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings", "PauseUpdatesExpiryTime") as string;
-            var paused = DateTime.TryParse(pause, out var until) && until > DateTime.UtcNow;
+            var paused = DateTime.TryParse(pause, System.Globalization.CultureInfo.CurrentCulture, System.Globalization.DateTimeStyles.None, out var until) && until > DateTime.UtcNow;
             var days = last is null ? -1 : (int)(DateTime.Now - last.Value.ToLocalTime()).TotalDays;
             return new Check
             {

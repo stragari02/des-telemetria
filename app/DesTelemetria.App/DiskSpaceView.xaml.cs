@@ -132,7 +132,7 @@ public sealed partial class DiskSpaceView : UserControl, IToolView
     // ------------------------------------------------------------ analysis
     private async void Analyze_Click(object sender, RoutedEventArgs e)
     {
-        if (_busy) { _cts?.Cancel(); return; }
+        if (_busy) { if (_cts is not null) await _cts.CancelAsync(); return; }
         await AnalyzeAsync();
     }
 
@@ -157,6 +157,7 @@ public sealed partial class DiskSpaceView : UserControl, IToolView
         catch (Exception ex) { Info(InfoBarSeverity.Error, T("Error while analyzing"), ex.Message); }
         finally
         {
+            _cts.Dispose(); _cts = null;
             _busy = false; TxtAnalyze.Text = T("Analyze"); IcoAnalyze.Glyph = Fa.Search; Bar.Visibility = Visibility.Collapsed;
             UpdateDisk();
             Paint();

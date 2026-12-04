@@ -68,7 +68,7 @@ public static class Sessions
             if (System.IO.File.Exists(Mark(name)) && JsonNode.Parse(System.IO.File.ReadAllText(Mark(name))) is JsonObject o)
             {
                 foreach (var x in o["Ids"]?.AsArray() ?? new JsonArray()) if (x?.GetValue<string>() is { } s) ids.Add(s);
-                return (ids, DateTime.TryParse(o["Date"]?.GetValue<string>(), out var f) ? f : null);
+                return (ids, DateTime.TryParse(o["Date"]?.GetValue<string>(), System.Globalization.CultureInfo.CurrentCulture, System.Globalization.DateTimeStyles.None, out var f) ? f : null);
             }
         }
         catch { }

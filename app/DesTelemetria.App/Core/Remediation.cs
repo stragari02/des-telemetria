@@ -263,7 +263,7 @@ public static class Remediation
                 var b = JsonNode.Parse(File.ReadAllText(j))!.AsObject();
                 if (!File.Exists(Str(b, "File", "Archivo"))) continue;
                 r.Add(new(b["Id"]!.GetValue<string>(), b["Original"]!.GetValue<string>(), b["Sha256"]?.GetValue<string>() ?? "",
-                          DateTime.TryParse(Str(b, "Date", "Fecha"), out var f) ? f : File.GetCreationTime(j), Str(b, "Reason", "Motivo") ?? "",
+                          DateTime.TryParse(Str(b, "Date", "Fecha"), System.Globalization.CultureInfo.CurrentCulture, System.Globalization.DateTimeStyles.None, out var f) ? f : File.GetCreationTime(j), Str(b, "Reason", "Motivo") ?? "",
                           (b["Size"] ?? b["Tamano"])?.GetValue<long>() ?? 0));
             }
             catch { }

@@ -116,9 +116,9 @@ public static class Metadata
         {
             var meta = await Read(path);
             if (meta.Data.Any(d => d.Field == "Orientation")) await ReencodeWithoutMetadata(path, target); // keeps the rotation
-            else File.WriteAllBytes(target, CleanJpeg(File.ReadAllBytes(path)));
+            else await File.WriteAllBytesAsync(target, CleanJpeg(await File.ReadAllBytesAsync(path)));
         }
-        else if (ext == ".png") File.WriteAllBytes(target, CleanPng(File.ReadAllBytes(path)));
+        else if (ext == ".png") await File.WriteAllBytesAsync(target, CleanPng(await File.ReadAllBytesAsync(path)));
         else if (Office.Contains(ext)) { File.Copy(path, target); CleanOffice(target); }
         else throw new NotSupportedException(T("This file type can only be reviewed, not cleaned."));
         return target;
@@ -183,7 +183,7 @@ public static class Metadata
                                              ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb);
         var bytes = px.DetachPixelData();
         var (w, h) = dec.OrientedPixelWidth > 0 ? (dec.OrientedPixelWidth, dec.OrientedPixelHeight) : (dec.PixelWidth, dec.PixelHeight);
-        File.WriteAllBytes(target, Array.Empty<byte>());
+        await File.WriteAllBytesAsync(target, Array.Empty<byte>());
         var fout = await StorageFile.GetFileFromPathAsync(target);
         using var sout = await fout.OpenAsync(FileAccessMode.ReadWrite);
         var props = new BitmapPropertySet { { "ImageQuality", new BitmapTypedValue(0.95, Windows.Foundation.PropertyType.Single) } };
