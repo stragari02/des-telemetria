@@ -274,4 +274,4 @@ No license has been chosen yet. Until a `LICENSE` file is added, the default cop
 
 The icons are from [Font Awesome Free](https://fontawesome.com) 7.3.1: icons under CC BY 4.0, fonts under SIL OFL 1.1. Details in `app/DesTelemetria.App/Assets/FontAwesome/LICENSE.txt`.
 
-Feedback, bug reports and ideas are welcome: open an issue. <!-- LinkedIn / portfolio link here -->
+Feedback, bug reports and ideas are welcome: open an issue or reach me on [LinkedIn](https://www.linkedin.com/in/ariel-erick-arteaga).
